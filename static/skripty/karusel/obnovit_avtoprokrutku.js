@@ -1,6 +1,7 @@
-import {perelistnut} from './perelistnut.js';
+import {perelistnut} from './perelistnut.js?v=22f482e737';
 
-export function obnovitAvtoprokrutku(karusel, lenta, sostoyanie) {
+export function obnovitAvtoprokrutku(sostoyanie) {
+  const {karusel, lenta} = sostoyanie;
   clearInterval(sostoyanie.taimer);
   const navedenie = matchMedia('(hover: hover)').matches && karusel.matches(':hover');
   const fokus = document.activeElement;
@@ -9,7 +10,7 @@ export function obnovitAvtoprokrutku(karusel, lenta, sostoyanie) {
   karusel.querySelector('[role="status"]').setAttribute('aria-live', listat ? 'off' : 'polite');
   if (listat) {
     sostoyanie.taimer = setInterval(() => {
-      if (lenta.dataset.tsel === undefined) perelistnut(lenta, 1);
+      if (!sostoyanie.ostanovka && sostoyanie.tsel === null) perelistnut(sostoyanie, 1);
     }, Number(karusel.dataset.interval));
   }
 }

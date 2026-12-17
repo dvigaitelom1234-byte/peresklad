@@ -1,5 +1,5 @@
 .pult-karuseli {
-  --razmer-strelki: 44px; position: absolute; inset: 0; max-width: var(--shirota); margin-inline: auto;
+  position: absolute; inset: 0; max-width: var(--shirota); margin-inline: auto;
   display: flex; align-items: center; justify-content: space-between;
   padding-inline: max(2px,calc(var(--pole) - var(--razmer-strelki) / 2)); pointer-events: none;
 }
@@ -13,6 +13,3 @@
   .tochki-slaidov > span { transition: opacity .16s ease-out, transform .16s ease-out }
 }
 .plakat-razdela .razdel-slaida:focus-visible { outline-color: var(--tekst-oblozhki) }
-@media (max-width:720px) {
-  .tochki-slaidov { --diametr-tochki: 6px; left: auto; right: calc(var(--pole) + var(--niz-slaida)); transform: none }
-}

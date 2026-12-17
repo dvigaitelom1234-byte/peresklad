@@ -9,4 +9,18 @@
   --setka-oblozhki: #ffffff4d; --knopka-oblozhki: #fff; --tekst-knopki-oblozhki: #1938aa;
   --navedenie-oblozhki: #edf1ff;
 }
-@media(max-width:360px) { :root { --fon-oblozhki: #102abb } }
+@media (max-width:720px) {
+  .oblozhka .oblozhka-foto {
+    width: 70%; height: auto; max-height: 91%; right: 0; bottom: 4%;
+    object-fit: contain; object-position: right bottom; mask-image: none; -webkit-mask-image: none;
+    filter: drop-shadow(0 6px 3px #0f155b61);
+  }
+  .oblozhka > picture::after {
+    content: ""; position: absolute; z-index: -2; bottom: -1%; right: 0; width: 58%; height: 13%;
+    background: radial-gradient(closest-side,#0b1959b8,transparent);
+  }
+  .oblozhka-tekst p { width: 44vw }
+}
+@media (max-width:360px) {
+  .oblozhka .oblozhka-foto { width: 66% }
+}

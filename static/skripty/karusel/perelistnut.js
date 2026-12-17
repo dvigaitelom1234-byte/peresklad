@@ -1,12 +1,16 @@
-export function perelistnut(lenta, shag) {
-  if (lenta.dataset.tsel !== undefined) {
-    lenta.dataset.ochered = String(Number(lenta.dataset.ochered || 0) + shag);
+export function perelistnut(sostoyanie, shag) {
+  const {lenta, shirina, dvizhenie, zapas} = sostoyanie;
+  if (!shirina) return;
+  if (sostoyanie.tsel !== null) {
+    sostoyanie.ochered += shag;
     return;
   }
-  const shirina = lenta.firstElementChild.getBoundingClientRect().width;
-  if (!shirina) return;
-  const kadr = Number(lenta.dataset.aktivnyi) + 1 + shag;
-  lenta.dataset.tsel = String(kadr);
-  const plavno = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  lenta.scrollTo({left: shirina * kadr, behavior: plavno ? 'smooth' : 'instant'});
+  let kadr = Math.round(lenta.scrollLeft / shirina);
+  if (!lenta.children[kadr + shag]) {
+    kadr = Number(lenta.dataset.aktivnyi) + zapas;
+    lenta.scrollTo({left: kadr * shirina, behavior: 'instant'});
+  }
+  sostoyanie.tsel = (kadr + shag) * shirina;
+  lenta.scrollTo({left: sostoyanie.tsel, behavior: dvizhenie.matches ? 'instant' : 'smooth'});
+  sostoyanie.dozhdatsya();
 }

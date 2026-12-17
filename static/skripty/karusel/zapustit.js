@@ -1,32 +1,28 @@
-import {obnovitSlaid} from './obnovit_slaid.js';
-import {perelistnut} from './perelistnut.js';
-import {nastroitAvtoprokrutku} from './nastroit_avtoprokrutku.js';
-import {vyravnyatLentu} from './vyravnyat_lentu.js';
-import {zamknutLentu} from './zamknut_lentu.js';
+import {perelistnut} from './perelistnut.js?v=22f482e737';
+import {nastroitAvtoprokrutku} from './nastroit_avtoprokrutku.js?v=22f482e737';
+import {nastroitProkrutku} from './nastroit_prokrutku.js?v=22f482e737';
+import {zamknutLentu} from './zamknut_lentu.js?v=22f482e737';
 
 const karusel = document.querySelector('.karusel');
 const lenta = karusel.querySelector('.lenta-razdelov');
 const pult = karusel.querySelector('.pult-karuseli');
-const slaidy = zamknutLentu(lenta);
-const obnovit = () => obnovitSlaid(lenta, pult, slaidy);
-const snyatTsel = () => { delete lenta.dataset.tsel; delete lenta.dataset.ochered; };
-const vyravnyat = () => vyravnyatLentu(lenta, snyatTsel);
+const zapas = Math.min(lenta.children.length, Number(karusel.dataset.zapas));
+const slaidy = zamknutLentu(lenta, zapas);
+const sostoyanie = {
+  karusel, lenta, pult, slaidy, zapas, tsel: null, ochered: 0, kasanie: false,
+  dvizhenie: matchMedia('(prefers-reduced-motion: reduce)'), pauza: Number(karusel.dataset.pauza)
+};
 
-vyravnyat();
-new ResizeObserver(vyravnyat).observe(lenta);
-obnovit();
+nastroitProkrutku(sostoyanie);
 pult.hidden = false;
 karusel.dataset.gotova = '';
-nastroitAvtoprokrutku(karusel, lenta);
+nastroitAvtoprokrutku(sostoyanie);
 pult.addEventListener('click', sobytie => {
   const knopka = sobytie.target.closest('[data-shag]');
-  if (knopka) perelistnut(lenta, Number(knopka.dataset.shag));
+  if (knopka) perelistnut(sostoyanie, Number(knopka.dataset.shag));
 });
 karusel.addEventListener('keydown', sobytie => {
   if (sobytie.altKey || sobytie.ctrlKey || sobytie.metaKey || !['ArrowLeft', 'ArrowRight'].includes(sobytie.key)) return;
   sobytie.preventDefault();
-  perelistnut(lenta, sobytie.key === 'ArrowLeft' ? -1 : 1);
+  perelistnut(sostoyanie, sobytie.key === 'ArrowLeft' ? -1 : 1);
 });
-lenta.addEventListener('scroll', obnovit, {passive: true});
-lenta.addEventListener('pointerdown', snyatTsel, {passive: true});
-lenta.addEventListener('wheel', snyatTsel, {passive: true});

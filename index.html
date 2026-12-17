@@ -36,7 +36,7 @@
 
   
   <link rel="stylesheet" href="/peresklad/static/stili/palitra.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/palitry/sinyaya.css">
+  <link rel="stylesheet" href="/peresklad/static/stili/palitry/sinyaya.css?v=22f482e737">
   <link rel="stylesheet" href="/peresklad/static/stili/osnova.css">
   <link rel="stylesheet" href="/peresklad/static/stili/shapka.css">
   <link rel="stylesheet" href="/peresklad/static/stili/deistviya.css">
@@ -62,8 +62,8 @@
     :root { --stroka-shrift: "Potock", Arial, sans-serif }
   </style>
 
-  <link rel="stylesheet" href="/peresklad/static/stili/glavnaya.css"><link rel="stylesheet" href="/peresklad/static/stili/karusel.css"><link rel="stylesheet" href="/peresklad/static/stili/pult_karuseli.css"><link rel="stylesheet" href="/peresklad/static/stili/begushchaya_stroka.css?v=cf7ac2d384"><link rel="stylesheet" href="/peresklad/static/stili/istoriya.css">
-  <script type="module" src="/peresklad/static/skripty/karusel/zapustit.js"></script>
+  <link rel="stylesheet" href="/peresklad/static/stili/glavnaya.css"><link rel="stylesheet" href="/peresklad/static/stili/karusel.css?v=22f482e737"><link rel="stylesheet" href="/peresklad/static/stili/pult_karuseli.css?v=22f482e737"><link rel="stylesheet" href="/peresklad/static/stili/karusel_telefon.css?v=22f482e737"><link rel="stylesheet" href="/peresklad/static/stili/begushchaya_stroka.css?v=cf7ac2d384"><link rel="stylesheet" href="/peresklad/static/stili/istoriya.css">
+  <script type="module" src="/peresklad/static/skripty/karusel/zapustit.js?v=22f482e737"></script>
 
 </head>
 <body id="verh">
@@ -104,7 +104,8 @@
 </header>
   <main class="glavnaya osnovnoe" id="osnovnoe">
 <h1 class="dlya-chteniya">Техника и вещи со склада</h1>
-<section class="karusel" aria-label="Категории товаров" aria-roledescription="Карусель" data-interval="3000">
+<section class="karusel" aria-label="Категории товаров" aria-roledescription="Карусель"
+         data-interval="3000" data-pauza="160" data-zapas="2">
   <div class="lenta-razdelov" id="lenta-razdelov" tabindex="0" role="group" aria-label="Категории товаров" aria-keyshortcuts="ArrowLeft ArrowRight">
     
     <div class="slaid-razdela" role="group" aria-roledescription="Слайд" aria-label="Материалы, 1 из 7">
@@ -117,7 +118,7 @@
       </div></div>
     </div>
     <div class="slaid-razdela" role="group" aria-roledescription="Слайд" aria-label="Инструменты, 2 из 7">
-      <div class="obolochka"><div class="oblozhka plakat-razdela">
+      <div class="obolochka"><div class="oblozhka plakat-razdela" data-forma="vysokaya">
         <div class="tekst-slaida"><h2>Инструмент для работы</h2><p>Дрели, пилы и шлифмашины. Выбирай по мощности и типу питания.</p></div>
         <img class="predmet-slaida" src="/peresklad/static/foto/razdely/drel.webp" alt="" loading="lazy">
         <a class="knopka knopka-oblozhki razdel-slaida" href="/peresklad/katalog/kategoriya_instrumenty/#katalog">Инструменты <svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -126,7 +127,7 @@
       </div></div>
     </div>
     <div class="slaid-razdela" role="group" aria-roledescription="Слайд" aria-label="Холодильное, 3 из 7">
-      <div class="obolochka"><div class="oblozhka plakat-razdela">
+      <div class="obolochka"><div class="oblozhka plakat-razdela" data-forma="uzkaya">
         <div class="tekst-slaida"><h2>Холод для кухни</h2><p>Холодильные шкафы, морозильные лари и витрины для кухни и торгового зала.</p></div>
         <img class="predmet-slaida" src="/peresklad/static/foto/razdely/shkaf.webp" alt="" loading="lazy">
         <a class="knopka knopka-oblozhki razdel-slaida" href="/peresklad/katalog/kategoriya_holod/#katalog">Холодильное <svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -144,7 +145,7 @@
       </div></div>
     </div>
     <div class="slaid-razdela" role="group" aria-roledescription="Слайд" aria-label="Одежда, 5 из 7">
-      <div class="obolochka"><div class="oblozhka plakat-razdela">
+      <div class="obolochka"><div class="oblozhka plakat-razdela" data-forma="vysokaya">
         <div class="tekst-slaida"><h2>Рабочая одежда</h2><p>Куртки, джинсы и обувь из складских партий. Размеры указаны в карточках.</p></div>
         <img class="predmet-slaida" src="/peresklad/static/foto/razdely/kurtka.webp" alt="" loading="lazy">
         <a class="knopka knopka-oblozhki razdel-slaida" href="/peresklad/katalog/kategoriya_odezhda/#katalog">Одежда <svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
