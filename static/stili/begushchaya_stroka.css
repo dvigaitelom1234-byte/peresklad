@@ -3,7 +3,7 @@
   --probel-stroki: calc(var(--masshtab-stroki) * clamp(18px,2.3vw,38px));
   display: flex; align-items: center; min-width: 0; overflow: hidden;
   padding-block: calc(var(--masshtab-stroki) * clamp(20px,2vw,30px)); border-block: var(--obvodka-kartochki);
-  color: var(--aktsent); background: var(--knopka-oblozhki);
+  color: var(--aktsent); background: light-dark(var(--knopka-oblozhki), var(--bumaga));
   font: 500 calc(var(--masshtab-stroki) * clamp(.88rem,1.3vw,1.2rem))/2.2 var(--stroka-shrift); text-transform: uppercase;
 }
 .novosti-sklada:focus-visible { outline-offset: -3px }
