@@ -1,0 +1,29 @@
+.kartochka {
+  position: relative; min-width: 0; scroll-margin-top: 16px;
+  border: var(--obvodka-kartochki);
+  border-radius: var(--rad-foto); background: var(--poverhnost);
+}
+.tovar-ssylka { display: block; border-radius: var(--rad-foto); height: 100% }
+.snimok,.glavnoe-foto { position: relative; overflow: hidden; background: var(--fon); border-radius: var(--rad-foto) }
+.snimok { aspect-ratio: 1.39; border-radius: calc(var(--rad-foto) - var(--tolshchina-ramki)) calc(var(--rad-foto) - var(--tolshchina-ramki)) 0 0 }
+.snimok img,.glavnoe-foto img { display: block; width: 100%; height: 100%; object-fit: cover }
+.snimok img { transition: transform .24s ease }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) { .tovar-ssylka:hover .snimok img { transform: scale(1.025) } }
+.sostoyanie { display: inline-flex; align-items: center; gap: 5px; background: var(--poverhnost); color: var(--tekst); border-radius: 5px; font-size: .69rem; font-weight: 650; line-height: 1.25; padding: 4px 7px }
+.snimok .sostoyanie { position: absolute; left: 10px; bottom: 10px }
+.sostoyanie i,.kontrol i { width: 6px; height: 6px; border-radius: 50%; background: var(--tochka-bu) }
+.sostoyanie.novoe { background: var(--myata); color: var(--zelenyi) }
+.sostoyanie.novoe i { background: var(--tochka-novogo) }
+.izbr-forma { position: absolute; right: 9px; top: 9px }
+.serdtse { display: grid; place-items: center; padding: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--poverhnost); color: var(--tekst); box-shadow: 0 1px 5px var(--ten) }
+.serdtse .znak { width: 19px; height: 19px }
+.serdtse:hover { color: var(--ssylka); background: var(--blednyi) }
+.serdtse.vybrano { color: var(--na-aktsente); background: var(--aktsent) }
+.serdtse.vybrano .znak { fill: currentColor }
+.svedeniya { padding: 11px 13px 13px }
+.razdel,.artikul { font-size: .75rem; color: var(--tihii) }
+.svedeniya h3 { margin: 3px 0 2px; line-height: 1.3; font-weight: 630; font-size: 1.08rem; letter-spacing: -.006em }
+.tovar-ssylka:hover h3 { color: var(--ssylka) }
+.tsennik { font-size: 1.24rem; font-weight: 730; letter-spacing: -.012em; font-variant-numeric: lining-nums tabular-nums }
+.tsennik small,.bolshaya-tsena small { font-size: .75rem; color: var(--tihii); letter-spacing: normal; font-weight: 450 }
+.kratko { color: var(--tihii); font-size: .88rem; line-height: 1.3; margin: 0 0 7px; overflow-wrap: anywhere }

@@ -1,0 +1,92 @@
+
+
+
+<!doctype html>
+<html lang="ru" data-palitra="sinyaya">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Код для входа | Пересклад</title>
+  <meta name="description" content="Каталог складских остатков: оборудование, электроника, одежда, инструменты и материалы.">
+  <link rel="icon" type="image/x-icon" href="/peresklad/static/znachok_sinii.ico">
+  
+  
+  <link rel="preload" href="/peresklad/static/shrift/source_sans_3.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "Source Sans 3";
+      src: url("/peresklad/static/shrift/source_sans_3.woff2") format("woff2");
+      font-weight: 200 900;
+      font-display: optional;
+    }
+    :root { --osnovnoi-shrift: "Source Sans 3", Arial, sans-serif }
+  </style>
+
+  
+  <link rel="preload" href="/peresklad/static/shrift/rubik.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "Rubik";
+      src: url("/peresklad/static/shrift/rubik.woff2") format("woff2");
+      font-weight: 300 900;
+      font-display: optional;
+    }
+    :root { --zagolovochnyi-shrift: "Rubik", Arial, sans-serif }
+  </style>
+
+  
+  <link rel="stylesheet" href="/peresklad/static/stili/palitra.css">
+  <link rel="stylesheet" href="/peresklad/static/stili/palitry/sinyaya.css">
+  <link rel="stylesheet" href="/peresklad/static/stili/osnova.css">
+  <link rel="stylesheet" href="/peresklad/static/stili/shapka.css">
+  <link rel="stylesheet" href="/peresklad/static/stili/deistviya.css">
+  <link rel="stylesheet" href="/peresklad/static/stili/oblozhka.css">
+  <link rel="stylesheet" href="/peresklad/static/stili/katalog.css">
+  <link rel="stylesheet" href="/peresklad/static/stili/kartochka.css">
+  <link rel="stylesheet" href="/peresklad/static/stili/upravlenie.css">
+  <link rel="stylesheet" href="/peresklad/static/stili/tovar.css">
+  <link rel="stylesheet" href="/peresklad/static/stili/profil.css">
+  <link rel="stylesheet" href="/peresklad/static/stili/telefon.css">
+  <script type="module" src="/peresklad/static/skripty/obnovit_posle_vozvrata.js"></script>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/peresklad/static/stili/vhod.css">
+  <script type="module" src="/peresklad/static/skripty/kopiya_koda.js"></script>
+
+</head>
+<body id="verh">
+  
+<main class="ekran-vhoda">
+  <a class="vozvrat-v-katalog" href="/peresklad/katalog/"><svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m15 5-7 7 7 7"/>
+</svg> Вернуться в каталог</a>
+  <div class="oblast-vhoda"><section class="karta-vhoda" aria-labelledby="zagolovok-vhoda">
+    
+<a class="marka" href="/peresklad/" aria-label="Пересклад — Главная">
+  <span class="emblema"><svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m2.8 7.3 9.2-5 9.2 5-9.2 5z M3 11.6l9 5 9-5 M3 16l9 5 9-5"/>
+</svg></span><span>Пересклад</span>
+</a>
+    
+<h1 id="zagolovok-vhoda">Код для входа</h1>
+<p id="status-kopii" role="status" aria-live="polite"></p>
+<form class="forma-vhoda" data-kopiya hidden method="post" action="/peresklad/vhod/kopiya/"
+      data-gotovo="Скопируй цифры и вставь их на странице входа." data-oshibka="Открой ссылку из последнего письма. Если срок кода истёк, запроси новый на странице входа."
+      data-zagruzka="Загружаем код…" data-sboi="Не удалось загрузить код. Цифры можно скопировать из письма."
+      data-uspeh="Код скопирован" data-vydeleno="Код выделен. Выбери «Скопировать» в меню устройства.">
+  <input type="hidden" name="zashchita" value="">
+  <div class="pole">
+  <label for="kod-iz-pisma">Код из письма</label>
+  <div class="vvod-koda" data-pole-koda>
+    <input id="kod-iz-pisma" type="text" name="kod" dir="ltr" inputmode="numeric" enterkeyhint="done" spellcheck="false" maxlength="8"
+           readonly autocomplete="off"
+           >
+    <div class="yacheiki-koda" dir="ltr" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+</div>
+  <button type="submit" class="knopka osnovnaya">Скопировать код</button>
+</form>
+<noscript><p>Включи JavaScript для копирования или выдели цифры прямо в письме.</p></noscript>
+
+  </section></div>
+</main>
+
+</body></html>

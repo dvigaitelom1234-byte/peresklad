@@ -1,0 +1,18 @@
+.deistviya { display: flex; flex: none; align-items: center; gap: 8px }
+.deistvie {
+  --razmer-knopki: 44px; --znak: 21px;
+  width: var(--razmer-knopki); height: var(--razmer-knopki); padding: 0;
+  display: grid; place-items: center; border: var(--obvodka); border-radius: 9px;
+  background: var(--poverhnost); color: var(--tekst);
+}
+.deistvie:hover { background: var(--fon); border-color: var(--silnaya-liniya) }
+.deistvie[aria-current] { background: var(--aktsent); border-color: var(--aktsent); color: var(--na-aktsente) }
+.deistvie-vhoda { width: auto; padding-inline: 13px; font-size: .94rem; font-weight: 600; background: var(--aktsent); color: var(--na-aktsente); border: 0 }
+.deistvie-vhoda:hover { background: var(--aktsent-pri-navedenii) }
+.izbr-ssylka[data-est-izbrannoe] .znak { fill: currentColor }
+.pri-svetloi,.pri-temnoi { display: grid; grid-area: 1 / 1 }
+.pri-svetloi { opacity: calc(100% - var(--dolya-temnoi-temy)) }
+.pri-temnoi { opacity: var(--dolya-temnoi-temy) }
+.pri-svetloi .dlya-chteniya { display: var(--podpis-luny) }
+.pri-temnoi .dlya-chteniya { display: var(--podpis-solntsa) }
+.dlya-chteniya { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap }

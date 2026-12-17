@@ -1,0 +1,71 @@
+@media(max-width:1020px) {
+  :root { --zazor-ryadov: 24px; --zazor-kolonok: 16px }
+  .setka { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .shapka-ryad { gap: 26px }
+  .oblozhka-foto { right: -3% }
+  .oblozhka p { max-width: 330px }
+}
+@media(max-width:720px) {
+  :root { --pole: 18px; --rad-foto: 11px; --vysota-shapki: 7rem; font-size: 16px }
+  .shapka-ryad { flex-wrap: wrap; gap: 10px; padding-block: 13px }
+  .shapka .marka { font-size: 1.45rem }
+  .emblema { width: 32px; height: 32px; border-radius: 8px }
+  .poisk { order: 2; flex: 1 0 100%; height: 42px }
+  .poisk input,.pole :is(input,textarea,select),.diapazon input { font-size: 1rem }
+  .poisk kbd { display: none }
+  .deistviya { margin-left: auto; gap: 5px }
+  :root { --otstup-oblozhki: 15px }
+  .oblozhka { --vysota-oblozhki: 14.5rem; border-radius: 13px; padding: 21px }
+  .oblozhka-tekst { max-width: 57% }
+  .oblozhka h1 { font-size: clamp(1.85rem,6.6vw,2.5rem); margin-bottom: 7px }
+  .oblozhka p { font-size: .81rem; line-height: 1.38 }
+  .oblozhka-foto { right: 0; height: 100%; bottom: 0 }
+  .oblozhka .knopka { margin-top: 14px; min-height: 37px; font-size: .76rem; padding: 7px 11px }
+  .katalog { margin-top: 25px }
+  .katalog-golova { grid-template-columns: minmax(0,1fr) auto; grid-template-areas: "zag razmer" "upr upr"; gap: 12px 8px }
+  .niz-kataloga { grid-template-columns: 1fr auto }
+  .niz-kataloga .stranitsy { grid-column: 1 / -1; grid-row: 2 }
+  .katalog-golova .razmer-stranitsy { flex-direction: column; align-items: flex-end; gap: 3px }
+  .katalog-golova .razmer-stranitsy > span { font-size: .75rem; line-height: 1.15 }
+  .varianty-razmera a { min-height: 34px }
+  .kratko { font-size: .82rem }
+  .zagolovki :is(h1,h2) { font-size: 1.65rem }
+  .kategorii { margin-top: 12px; margin-bottom: 10px }
+  :root { --zazor-ryadov: 21px; --zazor-kolonok: 12px }
+  .setka { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .snimok { aspect-ratio: 1.18 }
+  .snimok .sostoyanie { left: 6px; bottom: 6px }
+  .izbr-forma { top: 6px; right: 6px }
+  .serdtse { width: 33px; height: 33px }
+  .svedeniya { padding: 8px 9px 10px }
+  .svedeniya h3 { font-size: .98rem; margin: 3px 0 2px }
+  .tsennik { font-size: 1.08rem }
+  .razdel { font-size: .68rem }
+  .podrobno { grid-template-columns: 1fr; gap: 20px }
+  .kontakty { grid-template-columns: 1fr }
+  .podval-ryad { flex-wrap: wrap; gap: 12px }
+}
+@media(max-width:520px) {
+  .oblozhka-tekst { max-width: 66% }
+  .oblozhka-foto { height: 100%; width: 100%; right: 0; bottom: 0; object-fit: cover; object-position: right bottom; mask-image: none; -webkit-mask-image: none }
+  .oblozhka p { max-width: min(185px,48vw) }
+  .oblozhka h1 { max-width: 200px }
+  .upravlenie { width: 100% }
+  .kontrol { min-height: 40px }
+  .panel { left: 0; right: auto; width: min(280px,85vw) }
+  .poisk button { width: 40px }
+  .osnovnoe { padding-bottom: 32px }
+}
+@media(max-width:380px) {
+  .shapka-ryad { column-gap: 5px }
+  .shapka .marka { font-size: 1.18rem; gap: 6px }
+  .shapka .emblema { width: 28px; height: 28px }
+  .deistvie-vhoda { padding-inline: 7px }
+}
+@media(max-width:360px) {
+  :root { --pole: 12px }
+  .oblozhka { padding: 16px }
+  .oblozhka p { max-width: 128px }
+  .oblozhka-foto { object-fit: contain; mask-image: linear-gradient(transparent,#000 38%); -webkit-mask-image: linear-gradient(transparent,#000 38%) }
+  .serdtse { width: 30px; height: 30px }
+}

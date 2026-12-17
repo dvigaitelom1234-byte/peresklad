@@ -1,0 +1,18 @@
+.istoriya {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--zazor-kolonok);
+  overflow: hidden; border-radius: 18px; background: var(--fon-oblozhki); color: var(--tekst-oblozhki);
+}
+.foto-istorii { position: relative; min-width: 0; min-height: 0; background: var(--fon) }
+.foto-istorii img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% center }
+.tekst-istorii { align-self: center; padding: clamp(28px,4.1vw,68px) clamp(24px,4.1vw,65px) clamp(28px,4.1vw,68px) clamp(16px,2.8vw,48px) }
+.tekst-istorii h2 { max-width: 14ch; font-size: clamp(2.1rem,4vw,3.8rem); line-height: 1.04; font-weight: 620; letter-spacing: -.04em; text-wrap: balance }
+.tekst-istorii p { max-width: 46ch; margin-top: 1em; font-size: clamp(1.2rem,1.8vw,1.65rem); font-weight: 540; line-height: 1.28; color: var(--tekst-podzagolovka) }
+.tekst-istorii .vvedenie-istorii { margin-top: 1.15em }
+.pereiti-k-vitrine { margin-top: clamp(20px,2.4vw,36px) }
+@media (max-width:640px) {
+  .istoriya { grid-template-columns: minmax(0,1fr); gap: 0; border-radius: 13px }
+  .foto-istorii { aspect-ratio: 1.58 }
+  .foto-istorii img { object-position: 50% 52% }
+  .tekst-istorii { padding: clamp(21px,5vw,32px) }
+  .tekst-istorii h2 { max-width: none; font-size: clamp(1.65rem,6.6vw,2.4rem) }
+}

@@ -1,0 +1,10 @@
+:root { --otstup-oblozhki: 24px }
+.oblozhka { --vysota-oblozhki: clamp(244px,19.5vw,292px); isolation: isolate; overflow: hidden; position: relative; display: flex; align-items: center; margin-top: var(--otstup-oblozhki); min-height: var(--vysota-oblozhki); padding: 30px clamp(24px,3.8vw,60px); border-radius: 18px; color: var(--tekst-oblozhki); background: var(--fon-oblozhki) }
+.oblozhka::before { content: ""; z-index: -2; position: absolute; inset: 0; opacity: .14; background-image: linear-gradient(90deg,var(--setka-oblozhki) 1px,transparent 1px),linear-gradient(var(--setka-oblozhki) 1px,transparent 1px); background-size: 42px 42px; mask-image: linear-gradient(to right,#000,transparent 80%) }
+.oblozhka-foto { position: absolute; bottom: 0; right: 0; z-index: -1; height: 100%; width: auto; max-width: none; mask-image: linear-gradient(to right,transparent,#000 25%); -webkit-mask-image: linear-gradient(to right,transparent,#000 25%) }
+.oblozhka-tekst { max-width: 55% }
+.oblozhka h1 { margin-bottom: 8px; font-size: clamp(36px,4.3vw,68px); font-weight: 620; line-height: 1.06; letter-spacing: -.034em; text-wrap: balance }
+.oblozhka p { max-width: 410px; line-height: 1.52; font-size: clamp(.88rem,1.14vw,1.05rem); color: var(--tekst-podzagolovka) }
+.oblozhka .knopka { margin-top: 21px }
+.oblozhka .knopka .znak { width: 17px }
+.oblozhka h1 span { display: inline-block }

@@ -1,0 +1,99 @@
+
+
+
+<!doctype html>
+<html lang="ru" data-palitra="sinyaya">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Страница не найдена | Пересклад</title>
+  <meta name="description" content="Каталог складских остатков: оборудование, электроника, одежда, инструменты и материалы.">
+  <link rel="icon" type="image/x-icon" href="/peresklad/static/znachok_sinii.ico">
+  
+  
+  <link rel="preload" href="/peresklad/static/shrift/source_sans_3.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "Source Sans 3";
+      src: url("/peresklad/static/shrift/source_sans_3.woff2") format("woff2");
+      font-weight: 200 900;
+      font-display: optional;
+    }
+    :root { --osnovnoi-shrift: "Source Sans 3", Arial, sans-serif }
+  </style>
+
+  
+  <link rel="preload" href="/peresklad/static/shrift/rubik.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "Rubik";
+      src: url("/peresklad/static/shrift/rubik.woff2") format("woff2");
+      font-weight: 300 900;
+      font-display: optional;
+    }
+    :root { --zagolovochnyi-shrift: "Rubik", Arial, sans-serif }
+  </style>
+
+  
+  <link rel="stylesheet" href="/peresklad/static/stili/palitra.css">
+  <link rel="stylesheet" href="/peresklad/static/stili/palitry/sinyaya.css">
+  <link rel="stylesheet" href="/peresklad/static/stili/osnova.css">
+  <link rel="stylesheet" href="/peresklad/static/stili/shapka.css">
+  <link rel="stylesheet" href="/peresklad/static/stili/deistviya.css">
+  <link rel="stylesheet" href="/peresklad/static/stili/oblozhka.css">
+  <link rel="stylesheet" href="/peresklad/static/stili/katalog.css">
+  <link rel="stylesheet" href="/peresklad/static/stili/kartochka.css">
+  <link rel="stylesheet" href="/peresklad/static/stili/upravlenie.css">
+  <link rel="stylesheet" href="/peresklad/static/stili/tovar.css">
+  <link rel="stylesheet" href="/peresklad/static/stili/profil.css">
+  <link rel="stylesheet" href="/peresklad/static/stili/telefon.css">
+  <script type="module" src="/peresklad/static/skripty/obnovit_posle_vozvrata.js"></script>
+  <script type="module" src="/peresklad/static/skripty/main.js"></script>
+</head>
+<body id="verh">
+  
+  <a class="propusk" href="#osnovnoe">Перейти к товарам</a>
+  <header class="shapka" data-porog-prokrutki="12">
+  <div class="obolochka shapka-ryad">
+    
+<a class="marka" href="/peresklad/" aria-label="Пересклад — Главная">
+  <span class="emblema"><svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m2.8 7.3 9.2-5 9.2 5-9.2 5z M3 11.6l9 5 9-5 M3 16l9 5 9-5"/>
+</svg></span><span>Пересклад</span>
+</a>
+    <form class="poisk" role="search" action="/peresklad/katalog/#katalog">
+      <button aria-label="Найти товары"><svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M21 21l-4.4-4.4"/><path d="M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/>
+</svg></button>
+      <input id="poisk" type="search" name="q" value="" aria-label="Поиск по товарам" placeholder="Поиск по товарам" maxlength="100" enterkeyhint="search">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+    <nav class="deistviya" aria-label="Действия покупателя">
+  <button type="button" class="deistvie" data-tema-klyuch="peresklad_tema" data-srok="31536000" title="Сменить тему">
+    <span class="pri-svetloi"><svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20.7 13.2A8.8 8.8 0 0 1 10.8 3.3a8.8 8.8 0 1 0 9.9 9.9Z"/>
+</svg><span class="dlya-chteniya">Включить тёмную тему</span></span>
+    <span class="pri-temnoi"><svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/>
+</svg><span class="dlya-chteniya">Включить светлую тему</span></span>
+  </button>
+  <a class="deistvie izbr-ssylka" href="/peresklad/katalog/izbrannoe_1/#katalog"
+     aria-label="Избранное" title="Избранное"
+     ><svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20.3 4.8a5.2 5.2 0 0 0-7.4 0l-.9 1-.9-1a5.2 5.2 0 0 0-7.4 7.3L12 20l8.3-7.9a5.2 5.2 0 0 0 0-7.3Z"/>
+</svg></a>
+  <a class="deistvie deistvie-vhoda" href="/peresklad/vhod/">Войти</a>
+</nav>
+  </div>
+</header>
+  <main class="obolochka osnovnoe" id="osnovnoe"><section class="pusto"><h1>Страница не найдена</h1><a class="knopka osnovnaya" href="/peresklad/katalog/">В каталог</a></section></main>
+  <footer class="podval"><div class="obolochka podval-ryad">
+<a class="marka" href="/peresklad/" aria-label="Пересклад — Главная">
+  <span class="emblema"><svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m2.8 7.3 9.2-5 9.2 5-9.2 5z M3 11.6l9 5 9-5 M3 16l9 5 9-5"/>
+</svg></span><span>Пересклад</span>
+</a><a href="#verh">Наверх <svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 20V4m-6 6 6-6 6 6"/>
+</svg></a></div></footer>
+  <div role="status" aria-live="polite" class="uvedomlenie" id="status" data-oshibka="Не удалось сохранить изменение. Попробуй ещё раз."></div>
+  
+</body></html>

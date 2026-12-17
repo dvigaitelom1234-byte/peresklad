@@ -1,0 +1,17 @@
+.profil { max-width: 840px; margin-block: 8px 40px }
+.profil-golova { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap }
+.profil h1 { font-size: clamp(2rem,4vw,3rem); line-height: 1.12; letter-spacing: -.035em }
+.uchetnaya-zapis { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 16px; color: var(--tihii); overflow-wrap: anywhere }
+.ssylka-izbrannogo { border: var(--obvodka); background: var(--poverhnost) }
+.ssylka-izbrannogo:hover { border-color: var(--ssylka) }
+.ssylka-izbrannogo span { color: var(--tihii); font-variant-numeric: tabular-nums }
+.moi-obrashcheniya { margin-top: 26px; padding-top: 25px; border-top: var(--obvodka) }
+.moi-obrashcheniya h2 { font-size: 1.35rem; letter-spacing: -.025em }
+.moi-obrashcheniya > p { color: var(--tihii); margin-block: 8px 18px }
+.moi-obrashcheniya ul { list-style: none; margin: 12px 0; padding: 0 }
+.moi-obrashcheniya li { padding-block: 12px; border-bottom: var(--obvodka); overflow-wrap: anywhere }
+.moi-obrashcheniya li > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 16px }
+.moi-obrashcheniya li a { font-weight: 650; color: var(--ssylka) }
+.moi-obrashcheniya li a:hover { text-decoration: underline }
+.moi-obrashcheniya time { color: var(--tihii); font-size: .85rem }
+.moi-obrashcheniya li p { margin-top: 4px; white-space: pre-line }

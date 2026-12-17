@@ -1,0 +1,21 @@
+.karusel { position: relative; margin-top: var(--otstup-oblozhki); --pole-slaida: clamp(36px,3.8vw,60px); --niz-slaida: clamp(21px,2.3vw,36px) }
+.lenta-razdelov { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; overflow-anchor: none }
+.karusel[data-gotova] .lenta-razdelov { scrollbar-width: none }
+.karusel[data-gotova] .lenta-razdelov::-webkit-scrollbar { display: none }
+.lenta-razdelov:focus-visible { outline-offset: -4px }
+.slaid-razdela { min-width: 0; scroll-snap-align: start; scroll-snap-stop: always }
+.plakat-razdela.oblozhka { display: grid; align-content: center; margin: 0; padding: 16px var(--pole-slaida) calc(var(--niz-slaida) + 52px) }
+.plakat-razdela::after { content: ""; pointer-events: none; position: absolute; inset: 0; z-index: -1; opacity: .4; background: radial-gradient(ellipse at 76% 74%,var(--setka-oblozhki),transparent 53%) }
+.tekst-slaida { max-width: 58% }
+.tekst-slaida h2 { font-size: clamp(2rem,3.8vw,3.65rem); font-weight: 620; line-height: 1.05; letter-spacing: -.035em; text-wrap: balance }
+.tekst-slaida p { max-width: 46ch; margin-top: 10px }
+.predmet-slaida { position: absolute; z-index: -1; right: 3%; top: 4%; width: 41%; height: 92%; object-fit: contain; pointer-events: none; filter: drop-shadow(0 7px 7px #101a4938) }
+.plakat-razdela .razdel-slaida { position: absolute; bottom: var(--niz-slaida); left: var(--pole-slaida); margin: 0; min-height: 44px }
+@media (max-width:720px) {
+  .karusel { --pole-slaida: max(28px,calc(53px - var(--pole))); --niz-slaida: 13px }
+  .tekst-slaida { max-width: 65% }
+  .tekst-slaida h2 { font-size: clamp(1.37rem,5.25vw,2.15rem); line-height: 1.08 }
+  .tekst-slaida p { max-width: 28ch; margin-top: 7px; line-height: 1.34 }
+  .predmet-slaida { top: 5%; right: var(--pole-slaida); width: 31%; height: calc(90% - 44px) }
+  .plakat-razdela .razdel-slaida { padding-inline: 12px; font-size: .85rem }
+}

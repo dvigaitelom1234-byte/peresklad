@@ -1,0 +1,19 @@
+:root { --min-vysota-ryada: 78px; scroll-padding-top: var(--vysota-shapki, var(--min-vysota-ryada)) }
+.shapka {
+  position: sticky; top: 0; z-index: 8; flex: none;
+  border-bottom: var(--obvodka); background: var(--poverhnost);
+}
+.shapka.skryta:not(:focus-within) { transform: translateY(-100%) }
+@media (prefers-reduced-motion: no-preference) {
+  .shapka:not(:focus-within) { transition: transform 240ms cubic-bezier(.22,.75,.22,1) }
+}
+.shapka-ryad { display: flex; align-items: center; gap: clamp(20px,4vw,70px); min-height: var(--min-vysota-ryada) }
+.marka { display: inline-flex; align-items: center; gap: 10px; font-size: 1.7rem; font-weight: 680; line-height: 1; letter-spacing: -.037em; color: var(--tekst); white-space: nowrap }
+.emblema { --znak: 70%; width: 37px; height: 37px; background: var(--aktsent); border-radius: 10px; color: var(--na-aktsente); display: grid; place-items: center }
+.emblema .znak { stroke-width: 1.85 }
+.poisk { display: flex; flex: 1; align-items: center; border: var(--obvodka); border-radius: 10px; background: var(--fon); height: 44px; min-width: 0 }
+.poisk:focus-within { outline: 2px solid var(--fokus); outline-offset: 1px }
+.poisk button { padding: 0; width: 44px; align-self: stretch; color: var(--tihii) }
+.poisk input { appearance: none; flex: 1; min-width: 0; border: none; background: transparent; outline: none; font-size: .91rem; padding: 8px 0 }
+.poisk input::placeholder { color: var(--tihii); opacity: 1 }
+.poisk kbd { border: var(--obvodka); padding: 0 6px; border-radius: 4px; background: var(--bumaga); margin-inline: 8px 14px; color: var(--tihii); font: inherit; font-size: .76rem }

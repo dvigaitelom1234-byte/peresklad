@@ -1,0 +1,36 @@
+:root {
+  --obvodka: 1px solid var(--liniya); --ugol: 12px; --rad-foto: 14px;
+  --tolshchina-ramki: 1px; --obvodka-kartochki: var(--tolshchina-ramki) solid var(--ramka-kartochki);
+  --pole: clamp(20px,4.2vw,72px); --shirota: 1536px; --znak: 20px;
+  font: 17px/1.45 var(--osnovnoi-shrift); color: var(--tekst); background: var(--bumaga);
+  -webkit-font-smoothing: antialiased; font-optical-sizing: auto;
+}
+@media (min-resolution:2dppx) { :root { --tolshchina-ramki: .5px } }
+* { box-sizing: border-box }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column }
+h1,h2,h3,p { margin: 0 }
+h1,h2,.marka { font-family: var(--zagolovochnyi-shrift) }
+button,input,textarea,select,summary { font: inherit; color: inherit }
+a { color: inherit; text-decoration: none }
+button,select,summary { cursor: pointer }
+button { border: 0; background: none }
+button:disabled { cursor: progress }
+[hidden] { display: none !important }
+:focus-visible { outline: 3px solid var(--fokus); outline-offset: 3px }
+.znak { width: var(--znak); height: var(--znak); flex: 0 0 auto; display: inline-block; vertical-align: middle }
+.obolochka { width: 100%; max-width: var(--shirota); margin-inline: auto; padding-inline: var(--pole) }
+.osnovnoe { flex: 1; padding-bottom: 48px }
+.knopka { display: inline-flex; gap: 12px; align-items: center; justify-content: center; min-height: 44px; padding: 10px 18px; border-radius: 9px; font-size: .9rem; font-weight: 650 }
+.osnovnaya { color: var(--na-aktsente); background: var(--aktsent) }
+.osnovnaya:hover { background: var(--aktsent-pri-navedenii) }
+.knopka-oblozhki { color: var(--tekst-knopki-oblozhki); background: var(--knopka-oblozhki) }
+.knopka-oblozhki:hover { background: var(--navedenie-oblozhki) }
+.propusk { position: fixed; top: -80px; left: 1rem; z-index: 20; padding: 12px; background: var(--poverhnost) }
+.propusk:focus { top: 10px }
+.uvedomlenie:not(:empty) { position: fixed; inset: auto auto 22px 50%; transform: translateX(-50%); z-index: 20; max-width: 90vw; width: max-content; padding: 10px 16px; border-radius: 10px; background: var(--tekst); color: var(--bumaga) }
+.podval { --znak: 15px; border-top: var(--obvodka); color: var(--tihii) }
+.podval-ryad { display: flex; gap: 22px; align-items: center; padding-block: 22px; font-size: .8rem }
+.podval-ryad > a:last-child { margin-left: auto }
+.podval .marka { font-size: 1.1rem }
+.podval .emblema { width: 25px; height: 25px; border-radius: 6px }
+@media (prefers-reduced-motion: no-preference) { html.perehod-po-yakoryu { scroll-behavior: smooth } }

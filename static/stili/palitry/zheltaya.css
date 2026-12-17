@@ -1,0 +1,23 @@
+:root {
+  --aktsent: #ffd400; --na-aktsente: #201e16; --aktsent-pri-navedenii: #f0c400;
+  --ssylka: color-mix(in srgb, #765800, #ffe05a var(--dolya-temnoi-temy));
+  --blednyi: color-mix(in srgb, #fff4b8, #43391b var(--dolya-temnoi-temy));
+  --fokus: color-mix(in srgb, #805e00, #ffe05a var(--dolya-temnoi-temy));
+  --ramka-kartochki: color-mix(in srgb,var(--aktsent) 55%,var(--liniya));
+  --nachalo-gradienta: color-mix(in srgb, #ffe96c, #f4d653 var(--dolya-temnoi-temy));
+  --konets-gradienta: color-mix(in srgb, #ffae16, #d99710 var(--dolya-temnoi-temy));
+  --fon-oblozhki: linear-gradient(108deg,var(--nachalo-gradienta),var(--aktsent) 54%,var(--konets-gradienta));
+  --tekst-oblozhki: #201e16; --tekst-podzagolovka: #453b1a;
+  --setka-oblozhki: #6a54004d; --knopka-oblozhki: #25251f; --tekst-knopki-oblozhki: #fff;
+  --navedenie-oblozhki: #414037;
+}
+.oblozhka .oblozhka-foto {
+  right: 3%; bottom: 4%; width: 49%; height: 92%; object-fit: contain; object-position: center bottom;
+  mask-image: none; -webkit-mask-image: none;
+}
+@media(max-width:720px) {
+  .oblozhka .oblozhka-foto { right: 2%; bottom: 6%; width: 48%; height: 83%; object-position: right bottom }
+}
+@media(max-width:520px) {
+  .oblozhka .oblozhka-foto { bottom: 22%; width: 53.5% }
+}

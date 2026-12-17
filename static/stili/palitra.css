@@ -1,0 +1,33 @@
+@property --dolya-temnoi-temy {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+:root {
+  color-scheme: light dark;
+  --dolya-temnoi-temy: 0%;
+  --perehod-temy: 320ms ease-in-out;
+  --bumaga: color-mix(in srgb, #fff, #18191b var(--dolya-temnoi-temy));
+  --poverhnost: color-mix(in srgb, #fff, #222426 var(--dolya-temnoi-temy));
+  --tekst: color-mix(in srgb, #191d27, #f4f4ef var(--dolya-temnoi-temy));
+  --tihii: color-mix(in srgb, #5b6270, #bfc1c5 var(--dolya-temnoi-temy));
+  --fon: color-mix(in srgb, #f4f5f8, #2b2d30 var(--dolya-temnoi-temy));
+  --navedenie: color-mix(in srgb, #e8eaed, #35383c var(--dolya-temnoi-temy));
+  --liniya: color-mix(in srgb, #dce0e7, #44474c var(--dolya-temnoi-temy));
+  --silnaya-liniya: color-mix(in srgb, #a6aab0, #75787e var(--dolya-temnoi-temy));
+  --zelenyi: color-mix(in srgb, #225d3c, #a1e2b3 var(--dolya-temnoi-temy));
+  --myata: color-mix(in srgb, #ecf8ec, #213a2b var(--dolya-temnoi-temy));
+  --tochka-novogo: color-mix(in srgb, #37804e, #7fc793 var(--dolya-temnoi-temy));
+  --tochka-bu: color-mix(in srgb, #75818e, #a1a7b0 var(--dolya-temnoi-temy));
+  --oshibka: color-mix(in srgb, #a1202e, #ffb1b8 var(--dolya-temnoi-temy));
+  --ten: color-mix(in srgb, #15171a20, #0006 var(--dolya-temnoi-temy));
+  --podpis-luny: block; --podpis-solntsa: none;
+}
+:root[data-tema="light"] { color-scheme: light }
+:root[data-tema="dark"] { color-scheme: dark; --dolya-temnoi-temy: 100%; --podpis-luny: none; --podpis-solntsa: block }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema]) { --dolya-temnoi-temy: 100%; --podpis-luny: none; --podpis-solntsa: block }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root { transition: --dolya-temnoi-temy var(--perehod-temy) }
+}

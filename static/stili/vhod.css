@@ -1,0 +1,31 @@
+.ekran-vhoda {
+  display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh;
+  background: var(--fon); padding: clamp(16px,3vw,40px); overflow-wrap: anywhere;
+}
+.vozvrat-v-katalog { display: inline-flex; align-items: center; gap: 5px; align-self: flex-start; min-height: 44px; color: var(--tihii); font-weight: 550 }
+.vozvrat-v-katalog:hover,.deistviya-koda button:hover { color: var(--ssylka); text-decoration: underline }
+.oblast-vhoda { flex: 1; display: grid; place-items: center; padding-block: 20px clamp(36px,8vh,84px) }
+.karta-vhoda { width: min(100%, 440px); min-width: 0; padding: clamp(22px,5vw,39px); border: var(--obvodka); border-radius: 20px; background: var(--poverhnost) }
+.karta-vhoda .marka { font-size: 1.13rem; gap: 8px; margin-bottom: 30px }
+.karta-vhoda .emblema { width: 29px; height: 29px; border-radius: 8px }
+.karta-vhoda h1 { font-size: clamp(1.7rem,5vw,2.1rem); line-height: 1.15; letter-spacing: -.035em }
+.karta-vhoda > p { margin-top: 12px; line-height: 1.45; color: var(--tihii) }
+.karta-vhoda > p strong { color: var(--tekst); font-weight: 600 }
+.karta-vhoda .oshibka-vhoda { color: var(--oshibka) }
+.forma-vhoda { display: grid; gap: 16px; margin-top: 24px }
+.forma-vhoda input { min-height: 48px; font-size: 1rem }
+.vvod-koda { position: relative; min-width: 0 }
+.vvod-koda input { font-variant-numeric: tabular-nums }
+.yacheiki-koda { display: none }
+.s-yacheikami .yacheiki-koda { position: relative; pointer-events: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: clamp(3px,1vw,6px) }
+.s-yacheikami input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; padding: 0; border: 0; outline: 0; background: transparent; color: transparent; caret-color: transparent }
+.s-yacheikami input::selection { color: transparent; background: transparent }
+.yacheiki-koda span {
+  display: grid; place-items: center; aspect-ratio: 1; min-height: 36px;
+  background: var(--fon); border: var(--obvodka); border-radius: 7px;
+  font-size: clamp(1.15rem,4.7vw,1.45rem); font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.yacheiki-koda .tekushchaya { background: var(--blednyi); border-color: var(--ssylka); box-shadow: inset 0 0 0 1px var(--ssylka) }
+.forma-vhoda .knopka { min-height: 47px; font-size: 1rem }
+.deistviya-koda { display: flex; justify-content: space-between; flex-wrap: wrap; column-gap: 12px; margin-top: 8px }
+.deistviya-koda button { padding: 4px 0; min-height: 42px; color: var(--ssylka); font-size: .9rem }

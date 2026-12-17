@@ -1,0 +1,20 @@
+.kroshki { display: flex; align-items: center; gap: 8px; padding: 24px 0 17px; font-size: .85rem; color: var(--tihii) }
+.kroshki .znak { width: 14px; height: 14px }
+.podrobno { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); align-items: start; gap: clamp(24px,4vw,60px) }
+.glavnoe-foto { aspect-ratio: 4/3 }
+.glavnoe-foto .serdtse { width: 44px; height: 44px }
+.podrobno-tekst h1 { font-size: clamp(2rem,3vw,3rem); font-weight: 620; line-height: 1.08; letter-spacing: -.027em; margin: 13px 0 8px }
+.podrobno-tekst > .sostoyanie.s_probegom { background: var(--fon) }
+.pokupka { margin: 22px 0; padding-block: 18px; border-block: var(--obvodka) }
+.bolshaya-tsena { font-size: 2rem; font-weight: 740; line-height: 1.15; letter-spacing: -.015em }
+.ostatok { display: flex; align-items: center; gap: 7px; color: var(--tihii); font-size: .85rem; margin: 9px 0 17px }
+.ostatok .znak { width: 16px }
+.podrobno h2,.svyaz h2 { font-size: 1.22rem; letter-spacing: -.035em; margin-bottom: 8px }
+.parametry { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; margin: 0 0 18px }
+.parametry li { border-radius: 6px; padding: 5px 9px; background: var(--fon); font-size: .8rem }
+.podrobno-tekst > p:last-child,.svyaz > p { line-height: 1.55; color: var(--tihii); font-size: .92rem }
+.svyaz { background: var(--fon); max-width: 720px; margin-top: 36px; scroll-margin-top: 18px; padding: clamp(20px,2.5vw,32px); border-radius: var(--rad-foto) }
+.svyaz form { display: grid; gap: 13px; margin-top: 16px }
+.svyaz button { justify-self: start }
+.svyaz .uspeh { color: var(--zelenyi); font-weight: 650; margin-top: 12px }
+.svyaz .oshibka { color: var(--oshibka); margin-top: 12px }

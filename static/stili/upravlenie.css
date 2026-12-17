@@ -1,0 +1,27 @@
+.kontrol { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; font-size: .82rem; font-weight: 550; white-space: nowrap }
+.kontrol:not(form),.kontrol select { border: var(--obvodka); border-radius: 8px; background: var(--poverhnost); padding: 0 12px }
+.kontrol > .znak { width: 16px; height: 16px }
+.kontrol i { background: var(--aktsent) }
+.kontrol:hover,.kontrol select:hover { border-color: var(--silnaya-liniya) }
+summary { list-style: none }
+summary::-webkit-details-marker { display: none }
+.filtry { position: relative }
+.filtry[open] summary { color: var(--ssylka); border-color: var(--ssylka) }
+.panel { z-index: 6; background: var(--poverhnost); position: absolute; top: calc(100% + 8px); right: 0; border: var(--obvodka); border-radius: var(--ugol); box-shadow: 0 9px 34px var(--ten); padding: 18px; width: 270px; display: grid; gap: 14px }
+.panel fieldset { margin: 0; padding: 0; border: 0; min-width: 0 }
+.panel legend,.pole { font-weight: 600; font-size: .86rem }
+.diapazon,.kontakty { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px }
+.diapazon label { display: grid; gap: 4px; color: var(--tihii); font-size: .75rem }
+.diapazon { margin-top: 7px }
+.pole { display: grid; gap: 6px }
+.pole :is(input,textarea,select),.diapazon input { border: var(--obvodka); border-radius: 7px; background: var(--poverhnost); min-height: 41px; padding: 8px 10px; width: 100%; font-size: .95rem; font-weight: 400 }
+.pole textarea { resize: vertical }
+.sbros { text-align: center; color: var(--ssylka); font-size: .82rem }
+.sortirovka { display: inline-grid }
+.sortirovka select { grid-area: 1 / 1; appearance: none; min-height: inherit; padding-inline: 35px 30px }
+.sortirovka .znak { grid-area: 1 / 1; justify-self: start; margin-left: 13px; z-index: 1; pointer-events: none }
+.sortirovka .chevron { justify-self: end; margin: 0 11px 0 0; width: 13px }
+.sbros:hover,.kroshki a:hover,.podval a:hover { color: var(--ssylka); text-decoration: underline }
+.otbor { display: flex; gap: 7px; flex-wrap: wrap; margin: -4px 0 15px }
+.otbor a { display: inline-flex; gap: 5px; align-items: center; padding: 5px 8px; border-radius: 6px; background: var(--blednyi); color: var(--ssylka); font-size: .79rem }
+.otbor .znak { width: 13px; height: 13px }

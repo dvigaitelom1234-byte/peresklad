@@ -1,0 +1,20 @@
+.novosti-sklada {
+  --masshtab-stroki: calc(4 / 3);
+  --probel-stroki: calc(var(--masshtab-stroki) * clamp(18px,2.3vw,38px));
+  display: flex; align-items: center; min-width: 0; overflow: hidden;
+  padding-block: calc(var(--masshtab-stroki) * clamp(20px,2vw,30px)); border-block: var(--obvodka-kartochki);
+  color: var(--aktsent); background: var(--knopka-oblozhki);
+  font: 500 calc(var(--masshtab-stroki) * clamp(.88rem,1.3vw,1.2rem))/2.2 var(--stroka-shrift); text-transform: uppercase;
+}
+.novosti-sklada:focus-visible { outline-offset: -3px }
+.polosa-novostei { display: flex; flex: none; width: max-content; min-width: 100%; align-items: baseline; justify-content: space-around; list-style: none; margin: 0; padding: 0 }
+.polosa-novostei li { display: flex; flex: none; align-items: baseline; gap: var(--probel-stroki); padding-left: var(--probel-stroki); white-space: nowrap; transform: translateY(.25em) scaleY(1.85) }
+@keyframes hod-stroki { to { transform: translateX(-100%) } }
+@media (prefers-reduced-motion:no-preference) {
+  .polosa-novostei { animation: hod-stroki var(--vremya-stroki) linear infinite }
+  .novosti-sklada:is(:focus-visible,:active) .polosa-novostei { animation-play-state: paused }
+}
+@media (prefers-reduced-motion:reduce) {
+  .novosti-sklada { overflow-x: auto; scrollbar-width: thin }
+  .polosa-novostei[aria-hidden] { display: none }
+}

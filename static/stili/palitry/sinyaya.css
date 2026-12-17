@@ -1,0 +1,12 @@
+:root {
+  --aktsent: #284edc; --na-aktsente: #fff; --aktsent-pri-navedenii: #1938aa;
+  --ssylka: color-mix(in srgb, #1938aa, #b3c5ff var(--dolya-temnoi-temy));
+  --blednyi: color-mix(in srgb, #edf1ff, #29334e var(--dolya-temnoi-temy));
+  --fokus: color-mix(in srgb, #5275ff, #b3c5ff var(--dolya-temnoi-temy));
+  --ramka-kartochki: color-mix(in srgb,var(--aktsent) 65%,transparent);
+  --fon-oblozhki: linear-gradient(108deg,#193cbb,#2a51d9 65%,#3863de);
+  --tekst-oblozhki: #fff; --tekst-podzagolovka: #f0f3ff;
+  --setka-oblozhki: #ffffff4d; --knopka-oblozhki: #fff; --tekst-knopki-oblozhki: #1938aa;
+  --navedenie-oblozhki: #edf1ff;
+}
+@media(max-width:360px) { :root { --fon-oblozhki: #102abb } }
