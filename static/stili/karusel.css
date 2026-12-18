@@ -9,5 +9,6 @@
 .tekst-slaida { max-width: 58% }
 .tekst-slaida h2 { font-size: clamp(2rem,3.8vw,3.65rem); font-weight: 620; line-height: 1.05; letter-spacing: -.035em; text-wrap: balance }
 .tekst-slaida p { max-width: 46ch; margin-top: 10px }
+[data-forma="shirokaya"] .tekst-slaida p { text-wrap: balance }
 .predmet-slaida { position: absolute; z-index: -1; right: 3%; top: 4%; width: 41%; height: 92%; object-fit: contain; pointer-events: none; filter: drop-shadow(0 7px 7px #101a4938) }
 .plakat-razdela .razdel-slaida { position: absolute; bottom: var(--niz-slaida); left: var(--pole-slaida); margin: 0; min-height: var(--razmer-strelki) }

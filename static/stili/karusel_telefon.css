@@ -16,17 +16,8 @@
     grid-area: 2 / 1 / 3 / 2; inset: 0; margin: auto; height: 100%;
     width: calc(100% - 2 * (var(--otstup-strelki) - var(--pole-slaida)));
   }
-  .plakat-razdela[data-forma] { grid-template-rows: auto; align-content: center; padding-inline: var(--otstup-strelki) }
-  .plakat-razdela[data-forma~="vysokaya"] {
-    grid-template-columns: minmax(min-content,var(--shirina-teksta,1.16fr)) minmax(0,1fr);
-    align-items: center; column-gap: .75rem; padding-right: calc(var(--otstup-strelki) - 5px);
-  }
-  [data-forma~="vysokaya"] h2 { font-size: clamp(1.4rem,7.25vw,2.1rem) }
-  [data-forma~="vysokaya"] .tekst-slaida p { margin-top: 1rem; line-height: 1.36; text-wrap: balance }
-  [data-forma~="vysokaya"] .predmet-slaida {
-    grid-area: 1 / 2; position: static; align-self: start; width: 100%; height: auto; max-height: 13.5rem; margin: 0;
-  }
-  [data-forma~="na_veshalke"] .predmet-slaida { transform: translateY(-10%) }
+  [data-forma="shirokaya"] .tekst-slaida p { margin-top: 1rem }
+  .plakat-razdela[data-forma="uzkaya"] { grid-template-rows: auto; align-content: center; padding-inline: var(--otstup-strelki) }
   [data-forma="uzkaya"] .tekst-slaida { max-width: 61% }
   [data-forma="uzkaya"] h2 { width: 114% }
   [data-forma="uzkaya"] p { max-width: 95% }
@@ -37,9 +28,6 @@
 @media (max-width:360px) {
   .plakat-razdela .razdel-slaida { padding-inline: 11px; font-size: .9375rem; gap: 6px }
   .tochki-slaidov { --diametr-tochki: 5px }
-  .plakat-razdela[data-forma~="vysokaya"] { --shirina-teksta: 1.35fr; column-gap: .5rem }
-  [data-forma~="vysokaya"] h2 { font-size: 7vw }
-  [data-forma~="vysokaya"] .predmet-slaida { margin-top: 1rem }
   [data-forma="uzkaya"] .tekst-slaida { max-width: 62% }
   [data-forma="uzkaya"] .predmet-slaida { width: 31%; right: 26px; top: 10%; height: 64% }
 }
