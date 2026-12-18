@@ -1,61 +1,51 @@
-
-
-
 <!doctype html>
 <html lang="ru" data-palitra="sinyaya">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="/peresklad/static/skripty/vosstanovit_temu.js" data-klyuch="peresklad_tema"></script>
+  <script data-klyuch="peresklad_tema">{
+  const klyuch = document.currentScript.dataset.klyuch + '=';
+  const vosstanovit = () => {
+    const zapis = document.cookie.split(/;\s*/).find(chast => chast.startsWith(klyuch));
+    const tema = zapis?.slice(klyuch.length);
+    if (tema === 'dark' || tema === 'light') document.documentElement.dataset.tema = tema;
+    else delete document.documentElement.dataset.tema;
+  };
+  vosstanovit();
+  window.addEventListener('pageshow', sobytie => {
+    if (sobytie.persisted) vosstanovit();
+  });
+}
+</script>
   <title>Каталог товаров | Пересклад</title>
   <meta name="description" content="Каталог складских остатков: оборудование, электроника, одежда, инструменты и материалы.">
   <link rel="icon" type="image/x-icon" href="/peresklad/static/znachok_sinii.ico">
-  
-  
-  <link rel="preload" href="/peresklad/static/shrift/source_sans_3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/peresklad/static/gotovo/shrift/source_sans_3.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face {
       font-family: "Source Sans 3";
-      src: url("/peresklad/static/shrift/source_sans_3.woff2") format("woff2");
+      src: url("/peresklad/static/gotovo/shrift/source_sans_3.woff2") format("woff2");
       font-weight: 200 900;
       font-display: optional;
     }
     :root { --osnovnoi-shrift: "Source Sans 3", Arial, sans-serif }
   </style>
-
-  
-  <link rel="preload" href="/peresklad/static/shrift/rubik.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/peresklad/static/gotovo/shrift/rubik.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face {
       font-family: "Rubik";
-      src: url("/peresklad/static/shrift/rubik.woff2") format("woff2");
+      src: url("/peresklad/static/gotovo/shrift/rubik.woff2") format("woff2");
       font-weight: 300 900;
       font-display: optional;
     }
     :root { --zagolovochnyi-shrift: "Rubik", Arial, sans-serif }
   </style>
-
-  
-  <link rel="stylesheet" href="/peresklad/static/stili/palitra.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/palitry/sinyaya.css?v=00032ffef2">
-  <link rel="stylesheet" href="/peresklad/static/stili/osnova.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/shapka.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/deistviya.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/oblozhka.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/katalog.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/kartochka.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/upravlenie.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/tovar.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/profil.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/telefon.css?v=5cc68dbf87">
-  <script type="module" src="/peresklad/static/skripty/obnovit_posle_vozvrata.js"></script>
-  <script type="module" src="/peresklad/static/skripty/main.js"></script>
+  <link rel="stylesheet" href="/peresklad/static/gotovo/sait.css?v=88bb5911a3">
+  <script type="module" src="/peresklad/static/gotovo/skripty/main.js?v=172dc2f441"></script>
 </head>
 <body id="verh">
-  
   <a class="propusk" href="#osnovnoe">Перейти к товарам</a>
   <header class="shapka" data-porog-prokrutki="12">
   <div class="obolochka shapka-ryad">
-    
 <a class="marka" href="/peresklad/" aria-label="Пересклад — Главная">
   <span class="emblema"><svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
   <path d="m2.8 7.3 9.2-5 9.2 5-9.2 5z M3 11.6l9 5 9-5 M3 16l9 5 9-5"/>
@@ -88,7 +78,14 @@
 </header>
   <main class="obolochka osnovnoe" id="osnovnoe">
 <section class="oblozhka" aria-labelledby="zaglavie">
-  <picture><source media="(max-width:720px)" srcset="/peresklad/static/foto/pogruzchik_oblozhka.webp"><img class="oblozhka-foto" src="/peresklad/static/foto/oblozhka.webp" alt="Жёлтый вилочный погрузчик" fetchpriority="high"></picture>
+  <picture>
+  <source type="image/avif" media="(max-width:720px)"
+      srcset="/peresklad/static/gotovo/foto/800/pogruzchik_oblozhka_266df70774.avif 800w">
+    <source media="(max-width:720px)" srcset="/peresklad/static/foto/pogruzchik_oblozhka.webp">
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/1680/oblozhka_bcc3ea37ab.avif 1680w">
+    <img class="oblozhka-foto" src="/peresklad/static/foto/oblozhka.webp" alt="Жёлтый вилочный погрузчик" fetchpriority="high">
+  </picture>
   <div class="oblozhka-tekst">
     <h1 id="zaglavie"><span>Со склада —</span> <span>в дело.</span></h1><p>Оборудование, техника, одежда и материалы из запасов бизнеса.</p>
     <a class="knopka knopka-oblozhki" href="#katalog">Смотреть товары <svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -103,7 +100,6 @@
   <span>На странице</span>
   <div class="varianty-razmera">
     <a href="/peresklad/katalog/na_stranitse_25/#katalog" aria-label="Товаров на странице: 25" >25</a>
-  
     <a href="/peresklad/katalog/na_stranitse_50/#katalog" aria-label="Товаров на странице: 50" aria-current="true">50</a>
   </div>
 </nav>
@@ -113,14 +109,11 @@
   <path d="M3 6h7 M15 6h6 M3 18h4 M12 18h9 M10 3v6 M7 15v6 M3 12h12 M19 12h2 M15 9v6"/>
 </svg>Фильтры</summary>
   <form class="panel" action="/peresklad/katalog/#katalog" data-diapazon="Минимальная цена должна быть не выше максимальной.">
-    
 <input type="hidden" name="na_stranitse" value="50">
-
     <label class="pole">Категория<select name="kategoriya">
       <option value="" selected>Все товары</option><option value="holod" >Холодильное</option><option value="elektronika" >Электроника</option><option value="odezhda" >Одежда</option><option value="spectehnika" >Спецтехника</option><option value="instrumenty" >Инструменты</option><option value="materialy" >Материалы</option><option value="oborudovanie" >Оборудование</option>
     </select></label>
     <fieldset><legend>Цена, ₽</legend><div class="diapazon">
-      
       <label>От<input type="number" min="0" step="1" name="ot" inputmode="numeric" value=""></label>
       <label>До<input type="number" min="0" step="1" name="do" inputmode="numeric" value=""></label>
     </div></fieldset>
@@ -130,9 +123,7 @@
     <button class="knopka osnovnaya">Показать товары</button><a class="sbros" href="/peresklad/katalog/na_stranitse_50/#katalog">Сбросить фильтры</a>
   </form>
 </details>
-<script src="/peresklad/static/skripty/primenit_sortirovku.js"></script>
 <form class="sortirovka kontrol" action="/peresklad/katalog/#katalog">
-  
 <input type="hidden" name="na_stranitse" value="50">
 <svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
   <path d="M8 4v16m-4-4 4 4 4-4 M16 20V4m-4 4 4-4 4 4"/>
@@ -147,72 +138,57 @@
 </svg><noscript><button>Показать товары</button></noscript>
 </form></div>
   </div>
-  
   <nav class="kategorii" aria-label="Категории товаров">
-  
-  
   <a class="kategoriya aktivna" href="/peresklad/katalog/na_stranitse_50/#katalog" aria-current="true">
     <svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
   <path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/>
 </svg>Все товары
   </a>
-  
-  
   <a class="kategoriya" href="/peresklad/katalog/kategoriya_holod/na_stranitse_50/#katalog" >
     <svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
   <path d="M12 2v20 M3.3 7l17.4 10 M3.3 17 20.7 7"/><path d="m9 4 3 2 3-2 M9 20l3-2 3 2 M4 10l.5-2.5L7 6 M17 18l2.5-1.5L20 14 M4 14l.5 2.5L7 18 M17 6l2.5 1.5L20 10"/>
 </svg>Холодильное
   </a>
-  
-  
   <a class="kategoriya" href="/peresklad/katalog/kategoriya_elektronika/na_stranitse_50/#katalog" >
     <svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
   <path d="M3 4h18v13H3z M12 17v4 M8 21h8"/>
 </svg>Электроника
   </a>
-  
-  
   <a class="kategoriya" href="/peresklad/katalog/kategoriya_odezhda/na_stranitse_50/#katalog" >
     <svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
   <path d="m8 3-6 4 3 5 3-2v11h8V10l3 2 3-5-6-4c-1 3-7 3-8 0Z"/>
 </svg>Одежда
   </a>
-  
-  
   <a class="kategoriya" href="/peresklad/katalog/kategoriya_spectehnika/na_stranitse_50/#katalog" >
     <svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
   <path d="M3 15V9h8l2 5h4l2-7h2 M5 9V5h5l2 5 M8 9v5 M2 16h1 M10 17h4"/><path d="M9 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0 M20 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
 </svg>Спецтехника
   </a>
-  
-  
   <a class="kategoriya" href="/peresklad/katalog/kategoriya_instrumenty/na_stranitse_50/#katalog" >
     <svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
   <path d="M14.4 6.5 18 2.9a6 6 0 0 0-7.5 7.5l-7.1 7.1a2.3 2.3 0 1 0 3.2 3.2l7.1-7.1a6 6 0 0 0 7.5-7.5l-3.6 3.6Z"/>
 </svg>Инструменты
   </a>
-  
-  
   <a class="kategoriya" href="/peresklad/katalog/kategoriya_materialy/na_stranitse_50/#katalog" >
     <svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
   <path d="m12 3 10 5-10 5L2 8z M2 12l10 5 10-5 M2 16l10 5 10-5"/>
 </svg>Материалы
   </a>
-  
-  
   <a class="kategoriya" href="/peresklad/katalog/kategoriya_oborudovanie/na_stranitse_50/#katalog" >
     <svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
   <path d="M3 21V8l9-5 9 5v13z M7 21V11h10v10 M7 14h10 M7 17h10"/>
 </svg>Оборудование
   </a>
-  
 </nav>
-
-
   <div class="setka"><article class="kartochka" id="tovar-shkaf">
   <a class="tovar-ssylka" href="/peresklad/tovar/shkaf/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/shkaf.webp" srcset="/peresklad/static/foto/malye/shkaf.webp 640w, /peresklad/static/foto/shkaf.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Шкаф холодильный" width="600" height="450" loading="eager">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/shkaf_9149097e28.avif 384w, /peresklad/static/gotovo/foto/640/shkaf_9149097e28.avif 640w, /peresklad/static/gotovo/foto/1200/shkaf_9149097e28.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/shkaf.webp" srcset="/peresklad/static/foto/malye/shkaf.webp 640w, /peresklad/static/foto/shkaf.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Шкаф холодильный" width="600" height="450" loading="eager" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Холодильное</span>
@@ -221,7 +197,6 @@
       <p class="tsennik">48 500 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/shkaf/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-shkaf">
@@ -235,7 +210,12 @@
 </article><article class="kartochka" id="tovar-drel">
   <a class="tovar-ssylka" href="/peresklad/tovar/drel/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/drel.webp" srcset="/peresklad/static/foto/malye/drel.webp 640w, /peresklad/static/foto/drel.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Дрель-шуруповёрт" width="600" height="450" loading="eager">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/drel_42e8714160.avif 384w, /peresklad/static/gotovo/foto/640/drel_42e8714160.avif 640w, /peresklad/static/gotovo/foto/1200/drel_42e8714160.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/drel.webp" srcset="/peresklad/static/foto/malye/drel.webp 640w, /peresklad/static/foto/drel.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Дрель-шуруповёрт" width="600" height="450" loading="eager" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Инструменты</span>
@@ -244,7 +224,6 @@
       <p class="tsennik">6 900 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/drel/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-drel">
@@ -258,7 +237,12 @@
 </article><article class="kartochka" id="tovar-kurtka">
   <a class="tovar-ssylka" href="/peresklad/tovar/kurtka/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/kurtka.webp" srcset="/peresklad/static/foto/malye/kurtka.webp 640w, /peresklad/static/foto/kurtka.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Куртка рабочая из канваса" width="600" height="450" loading="eager">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/kurtka_0411ffbe27.avif 384w, /peresklad/static/gotovo/foto/640/kurtka_0411ffbe27.avif 640w, /peresklad/static/gotovo/foto/1200/kurtka_0411ffbe27.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/kurtka.webp" srcset="/peresklad/static/foto/malye/kurtka.webp 640w, /peresklad/static/foto/kurtka.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Куртка рабочая из канваса" width="600" height="450" loading="eager" decoding="async">
+      </picture>
       <span class="sostoyanie novoe"><i></i>Новое</span>
     </div>
     <div class="svedeniya"><span class="razdel">Одежда</span>
@@ -267,7 +251,6 @@
       <p class="tsennik">3 200 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/kurtka/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-kurtka">
@@ -281,7 +264,12 @@
 </article><article class="kartochka" id="tovar-ekskavator">
   <a class="tovar-ssylka" href="/peresklad/tovar/ekskavator/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/ekskavator.webp" srcset="/peresklad/static/foto/malye/ekskavator.webp 640w, /peresklad/static/foto/ekskavator.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Мини-экскаватор на гусеницах" width="600" height="450" loading="eager">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/ekskavator_b840395a2d.avif 384w, /peresklad/static/gotovo/foto/640/ekskavator_b840395a2d.avif 640w, /peresklad/static/gotovo/foto/1200/ekskavator_b840395a2d.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/ekskavator.webp" srcset="/peresklad/static/foto/malye/ekskavator.webp 640w, /peresklad/static/foto/ekskavator.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Мини-экскаватор на гусеницах" width="600" height="450" loading="eager" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Спецтехника</span>
@@ -290,7 +278,6 @@
       <p class="tsennik">1 450 000 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/ekskavator/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-ekskavator">
@@ -304,7 +291,12 @@
 </article><article class="kartochka" id="tovar-doska">
   <a class="tovar-ssylka" href="/peresklad/tovar/doska/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/doska.webp" srcset="/peresklad/static/foto/malye/doska.webp 640w, /peresklad/static/foto/doska.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Доска обрезная сосновая" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/doska_77704ec494.avif 384w, /peresklad/static/gotovo/foto/640/doska_77704ec494.avif 640w, /peresklad/static/gotovo/foto/1200/doska_77704ec494.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/doska.webp" srcset="/peresklad/static/foto/malye/doska.webp 640w, /peresklad/static/foto/doska.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Доска обрезная сосновая" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie novoe"><i></i>Новое</span>
     </div>
     <div class="svedeniya"><span class="razdel">Материалы</span>
@@ -313,7 +305,6 @@
       <p class="tsennik">14 500 ₽<small> / м³</small></p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/doska/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-doska">
@@ -327,7 +318,12 @@
 </article><article class="kartochka" id="tovar-kommutator">
   <a class="tovar-ssylka" href="/peresklad/tovar/kommutator/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/kommutator.webp" srcset="/peresklad/static/foto/malye/kommutator.webp 640w, /peresklad/static/foto/kommutator.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Коммутатор сетевой" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/kommutator_4048bdfc2e.avif 384w, /peresklad/static/gotovo/foto/640/kommutator_4048bdfc2e.avif 640w, /peresklad/static/gotovo/foto/1200/kommutator_4048bdfc2e.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/kommutator.webp" srcset="/peresklad/static/foto/malye/kommutator.webp 640w, /peresklad/static/foto/kommutator.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Коммутатор сетевой" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Электроника</span>
@@ -336,7 +332,6 @@
       <p class="tsennik">5 800 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/kommutator/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-kommutator">
@@ -350,7 +345,12 @@
 </article><article class="kartochka" id="tovar-pila">
   <a class="tovar-ssylka" href="/peresklad/tovar/pila/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/pila.webp" srcset="/peresklad/static/foto/malye/pila.webp 640w, /peresklad/static/foto/pila.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Пила дисковая" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/pila_52b738b48a.avif 384w, /peresklad/static/gotovo/foto/640/pila_52b738b48a.avif 640w, /peresklad/static/gotovo/foto/1200/pila_52b738b48a.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/pila.webp" srcset="/peresklad/static/foto/malye/pila.webp 640w, /peresklad/static/foto/pila.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Пила дисковая" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Инструменты</span>
@@ -359,7 +359,6 @@
       <p class="tsennik">5 500 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/pila/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-pila">
@@ -373,7 +372,12 @@
 </article><article class="kartochka" id="tovar-botinki">
   <a class="tovar-ssylka" href="/peresklad/tovar/botinki/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/botinki.webp" srcset="/peresklad/static/foto/malye/botinki.webp 640w, /peresklad/static/foto/botinki.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Ботинки рабочие кожаные" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/botinki_86a9d365aa.avif 384w, /peresklad/static/gotovo/foto/640/botinki_86a9d365aa.avif 640w, /peresklad/static/gotovo/foto/1200/botinki_86a9d365aa.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/botinki.webp" srcset="/peresklad/static/foto/malye/botinki.webp 640w, /peresklad/static/foto/botinki.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Ботинки рабочие кожаные" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie novoe"><i></i>Новое</span>
     </div>
     <div class="svedeniya"><span class="razdel">Одежда</span>
@@ -382,7 +386,6 @@
       <p class="tsennik">2 800 ₽<small> / пара</small></p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/botinki/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-botinki">
@@ -396,7 +399,12 @@
 </article><article class="kartochka" id="tovar-lar">
   <a class="tovar-ssylka" href="/peresklad/tovar/lar/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/lar.webp" srcset="/peresklad/static/foto/malye/lar.webp 640w, /peresklad/static/foto/lar.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Ларь морозильный" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/lar_940f4f6677.avif 384w, /peresklad/static/gotovo/foto/640/lar_940f4f6677.avif 640w, /peresklad/static/gotovo/foto/1200/lar_940f4f6677.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/lar.webp" srcset="/peresklad/static/foto/malye/lar.webp 640w, /peresklad/static/foto/lar.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Ларь морозильный" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Холодильное</span>
@@ -405,7 +413,6 @@
       <p class="tsennik">22 000 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/lar/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-lar">
@@ -419,7 +426,12 @@
 </article><article class="kartochka" id="tovar-kompyuter">
   <a class="tovar-ssylka" href="/peresklad/tovar/kompyuter/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/kompyuter.webp" srcset="/peresklad/static/foto/malye/kompyuter.webp 640w, /peresklad/static/foto/kompyuter.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Системный блок для офиса" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/kompyuter_2101ae2bfc.avif 384w, /peresklad/static/gotovo/foto/640/kompyuter_2101ae2bfc.avif 640w, /peresklad/static/gotovo/foto/1200/kompyuter_2101ae2bfc.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/kompyuter.webp" srcset="/peresklad/static/foto/malye/kompyuter.webp 640w, /peresklad/static/foto/kompyuter.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Системный блок для офиса" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Электроника</span>
@@ -428,7 +440,6 @@
       <p class="tsennik">14 500 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/kompyuter/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-kompyuter">
@@ -442,7 +453,12 @@
 </article><article class="kartochka" id="tovar-kompressor">
   <a class="tovar-ssylka" href="/peresklad/tovar/kompressor/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/kompressor.webp" srcset="/peresklad/static/foto/malye/kompressor.webp 640w, /peresklad/static/foto/kompressor.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Компрессор воздушный" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/kompressor_a67653b866.avif 384w, /peresklad/static/gotovo/foto/640/kompressor_a67653b866.avif 640w, /peresklad/static/gotovo/foto/1200/kompressor_a67653b866.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/kompressor.webp" srcset="/peresklad/static/foto/malye/kompressor.webp 640w, /peresklad/static/foto/kompressor.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Компрессор воздушный" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Оборудование</span>
@@ -451,7 +467,6 @@
       <p class="tsennik">12 800 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/kompressor/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-kompressor">
@@ -465,7 +480,12 @@
 </article><article class="kartochka" id="tovar-lom">
   <a class="tovar-ssylka" href="/peresklad/tovar/lom/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/lom.webp" srcset="/peresklad/static/foto/malye/lom.webp 640w, /peresklad/static/foto/lom.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Обрезки стального профиля" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/lom_7944e69342.avif 384w, /peresklad/static/gotovo/foto/640/lom_7944e69342.avif 640w, /peresklad/static/gotovo/foto/1200/lom_7944e69342.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/lom.webp" srcset="/peresklad/static/foto/malye/lom.webp 640w, /peresklad/static/foto/lom.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Обрезки стального профиля" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Материалы</span>
@@ -474,7 +494,6 @@
       <p class="tsennik">32 ₽<small> / кг</small></p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/lom/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-lom">
@@ -488,7 +507,12 @@
 </article><article class="kartochka" id="tovar-dzhinsy">
   <a class="tovar-ssylka" href="/peresklad/tovar/dzhinsy/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/dzhinsy.webp" srcset="/peresklad/static/foto/malye/dzhinsy.webp 640w, /peresklad/static/foto/dzhinsy.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Джинсы рабочие прямые" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/dzhinsy_5d4df23889.avif 384w, /peresklad/static/gotovo/foto/640/dzhinsy_5d4df23889.avif 640w, /peresklad/static/gotovo/foto/1200/dzhinsy_5d4df23889.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/dzhinsy.webp" srcset="/peresklad/static/foto/malye/dzhinsy.webp 640w, /peresklad/static/foto/dzhinsy.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Джинсы рабочие прямые" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie novoe"><i></i>Новое</span>
     </div>
     <div class="svedeniya"><span class="razdel">Одежда</span>
@@ -497,7 +521,6 @@
       <p class="tsennik">1 700 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/dzhinsy/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-dzhinsy">
@@ -511,7 +534,12 @@
 </article><article class="kartochka" id="tovar-plita">
   <a class="tovar-ssylka" href="/peresklad/tovar/plita/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/plita.webp" srcset="/peresklad/static/foto/malye/plita.webp 640w, /peresklad/static/foto/plita.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Виброплита бензиновая" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/plita_40229f2427.avif 384w, /peresklad/static/gotovo/foto/640/plita_40229f2427.avif 640w, /peresklad/static/gotovo/foto/1200/plita_40229f2427.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/plita.webp" srcset="/peresklad/static/foto/malye/plita.webp 640w, /peresklad/static/foto/plita.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Виброплита бензиновая" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Спецтехника</span>
@@ -520,7 +548,6 @@
       <p class="tsennik">34 500 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/plita/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-plita">
@@ -534,7 +561,12 @@
 </article><article class="kartochka" id="tovar-lestnitsa">
   <a class="tovar-ssylka" href="/peresklad/tovar/lestnitsa/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/lestnitsa.webp" srcset="/peresklad/static/foto/malye/lestnitsa.webp 640w, /peresklad/static/foto/lestnitsa.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Стремянка алюминиевая" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/lestnitsa_a07c270ead.avif 384w, /peresklad/static/gotovo/foto/640/lestnitsa_a07c270ead.avif 640w, /peresklad/static/gotovo/foto/1200/lestnitsa_a07c270ead.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/lestnitsa.webp" srcset="/peresklad/static/foto/malye/lestnitsa.webp 640w, /peresklad/static/foto/lestnitsa.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Стремянка алюминиевая" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Инструменты</span>
@@ -543,7 +575,6 @@
       <p class="tsennik">3 600 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/lestnitsa/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-lestnitsa">
@@ -557,7 +588,12 @@
 </article><article class="kartochka" id="tovar-telezhka">
   <a class="tovar-ssylka" href="/peresklad/tovar/telezhka/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/telezhka.webp" srcset="/peresklad/static/foto/malye/telezhka.webp 640w, /peresklad/static/foto/telezhka.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Тележка гидравлическая" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/telezhka_1124723501.avif 384w, /peresklad/static/gotovo/foto/640/telezhka_1124723501.avif 640w, /peresklad/static/gotovo/foto/1200/telezhka_1124723501.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/telezhka.webp" srcset="/peresklad/static/foto/malye/telezhka.webp 640w, /peresklad/static/foto/telezhka.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Тележка гидравлическая" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Оборудование</span>
@@ -566,7 +602,6 @@
       <p class="tsennik">17 900 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/telezhka/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-telezhka">
@@ -580,7 +615,12 @@
 </article><article class="kartochka" id="tovar-shkaf_steklo">
   <a class="tovar-ssylka" href="/peresklad/tovar/shkaf_steklo/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/shkaf_steklo.webp" srcset="/peresklad/static/foto/malye/shkaf_steklo.webp 640w, /peresklad/static/foto/shkaf_steklo.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Шкаф холодильный" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/shkaf_steklo_a25d6e4499.avif 384w, /peresklad/static/gotovo/foto/640/shkaf_steklo_a25d6e4499.avif 640w, /peresklad/static/gotovo/foto/1200/shkaf_steklo_a25d6e4499.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/shkaf_steklo.webp" srcset="/peresklad/static/foto/malye/shkaf_steklo.webp 640w, /peresklad/static/foto/shkaf_steklo.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Шкаф холодильный" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Холодильное</span>
@@ -589,7 +629,6 @@
       <p class="tsennik">36 500 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/shkaf_steklo/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-shkaf_steklo">
@@ -603,7 +642,12 @@
 </article><article class="kartochka" id="tovar-marshrutizator">
   <a class="tovar-ssylka" href="/peresklad/tovar/marshrutizator/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/marshrutizator.webp" srcset="/peresklad/static/foto/malye/marshrutizator.webp 640w, /peresklad/static/foto/marshrutizator.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Маршрутизатор Wi-Fi" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/marshrutizator_4c84ca1168.avif 384w, /peresklad/static/gotovo/foto/640/marshrutizator_4c84ca1168.avif 640w, /peresklad/static/gotovo/foto/1200/marshrutizator_4c84ca1168.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/marshrutizator.webp" srcset="/peresklad/static/foto/malye/marshrutizator.webp 640w, /peresklad/static/foto/marshrutizator.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Маршрутизатор Wi-Fi" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Электроника</span>
@@ -612,7 +656,6 @@
       <p class="tsennik">4 700 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/marshrutizator/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-marshrutizator">
@@ -626,7 +669,12 @@
 </article><article class="kartochka" id="tovar-kurtka_sinyaya">
   <a class="tovar-ssylka" href="/peresklad/tovar/kurtka_sinyaya/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/kurtka_sinyaya.webp" srcset="/peresklad/static/foto/malye/kurtka_sinyaya.webp 640w, /peresklad/static/foto/kurtka_sinyaya.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Куртка рабочая из канваса" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/kurtka_sinyaya_1c44a27e4f.avif 384w, /peresklad/static/gotovo/foto/640/kurtka_sinyaya_1c44a27e4f.avif 640w, /peresklad/static/gotovo/foto/1200/kurtka_sinyaya_1c44a27e4f.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/kurtka_sinyaya.webp" srcset="/peresklad/static/foto/malye/kurtka_sinyaya.webp 640w, /peresklad/static/foto/kurtka_sinyaya.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Куртка рабочая из канваса" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie novoe"><i></i>Новое</span>
     </div>
     <div class="svedeniya"><span class="razdel">Одежда</span>
@@ -635,7 +683,6 @@
       <p class="tsennik">2 950 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/kurtka_sinyaya/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-kurtka_sinyaya">
@@ -649,7 +696,12 @@
 </article><article class="kartochka" id="tovar-pila_sinyaya">
   <a class="tovar-ssylka" href="/peresklad/tovar/pila_sinyaya/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/pila_sinyaya.webp" srcset="/peresklad/static/foto/malye/pila_sinyaya.webp 640w, /peresklad/static/foto/pila_sinyaya.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Пила дисковая" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/pila_sinyaya_8dd0f5468e.avif 384w, /peresklad/static/gotovo/foto/640/pila_sinyaya_8dd0f5468e.avif 640w, /peresklad/static/gotovo/foto/1200/pila_sinyaya_8dd0f5468e.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/pila_sinyaya.webp" srcset="/peresklad/static/foto/malye/pila_sinyaya.webp 640w, /peresklad/static/foto/pila_sinyaya.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Пила дисковая" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Инструменты</span>
@@ -658,7 +710,6 @@
       <p class="tsennik">4 800 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/pila_sinyaya/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-pila_sinyaya">
@@ -672,7 +723,12 @@
 </article><article class="kartochka" id="tovar-pogruzchik">
   <a class="tovar-ssylka" href="/peresklad/tovar/pogruzchik/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/pogruzchik.webp" srcset="/peresklad/static/foto/malye/pogruzchik.webp 640w, /peresklad/static/foto/pogruzchik.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Погрузчик вилочный" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/pogruzchik_16e6f46993.avif 384w, /peresklad/static/gotovo/foto/640/pogruzchik_16e6f46993.avif 640w, /peresklad/static/gotovo/foto/1200/pogruzchik_16e6f46993.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/pogruzchik.webp" srcset="/peresklad/static/foto/malye/pogruzchik.webp 640w, /peresklad/static/foto/pogruzchik.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Погрузчик вилочный" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Спецтехника</span>
@@ -681,7 +737,6 @@
       <p class="tsennik">845 000 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/pogruzchik/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-pogruzchik">
@@ -695,7 +750,12 @@
 </article><article class="kartochka" id="tovar-fanera">
   <a class="tovar-ssylka" href="/peresklad/tovar/fanera/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/fanera.webp" srcset="/peresklad/static/foto/malye/fanera.webp 640w, /peresklad/static/foto/fanera.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Фанера берёзовая" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/fanera_0df8efabec.avif 384w, /peresklad/static/gotovo/foto/640/fanera_0df8efabec.avif 640w, /peresklad/static/gotovo/foto/1200/fanera_0df8efabec.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/fanera.webp" srcset="/peresklad/static/foto/malye/fanera.webp 640w, /peresklad/static/foto/fanera.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Фанера берёзовая" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie novoe"><i></i>Новое</span>
     </div>
     <div class="svedeniya"><span class="razdel">Материалы</span>
@@ -704,7 +764,6 @@
       <p class="tsennik">1 250 ₽<small> / лист</small></p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/fanera/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-fanera">
@@ -718,7 +777,12 @@
 </article><article class="kartochka" id="tovar-generator">
   <a class="tovar-ssylka" href="/peresklad/tovar/generator/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/generator.webp" srcset="/peresklad/static/foto/malye/generator.webp 640w, /peresklad/static/foto/generator.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Генератор бензиновый" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/generator_58f5b131a3.avif 384w, /peresklad/static/gotovo/foto/640/generator_58f5b131a3.avif 640w, /peresklad/static/gotovo/foto/1200/generator_58f5b131a3.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/generator.webp" srcset="/peresklad/static/foto/malye/generator.webp 640w, /peresklad/static/foto/generator.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Генератор бензиновый" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Оборудование</span>
@@ -727,7 +791,6 @@
       <p class="tsennik">23 500 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/generator/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-generator">
@@ -741,7 +804,12 @@
 </article><article class="kartochka" id="tovar-shkaf_dve_dveri">
   <a class="tovar-ssylka" href="/peresklad/tovar/shkaf_dve_dveri/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/shkaf_dve_dveri.webp" srcset="/peresklad/static/foto/malye/shkaf_dve_dveri.webp 640w, /peresklad/static/foto/shkaf_dve_dveri.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Шкаф холодильный" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/shkaf_dve_dveri_42622a9515.avif 384w, /peresklad/static/gotovo/foto/640/shkaf_dve_dveri_42622a9515.avif 640w, /peresklad/static/gotovo/foto/1200/shkaf_dve_dveri_42622a9515.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/shkaf_dve_dveri.webp" srcset="/peresklad/static/foto/malye/shkaf_dve_dveri.webp 640w, /peresklad/static/foto/shkaf_dve_dveri.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Шкаф холодильный" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Холодильное</span>
@@ -750,7 +818,6 @@
       <p class="tsennik">72 500 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/shkaf_dve_dveri/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-shkaf_dve_dveri">
@@ -764,7 +831,12 @@
 </article><article class="kartochka" id="tovar-kompyuter_mini">
   <a class="tovar-ssylka" href="/peresklad/tovar/kompyuter_mini/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/kompyuter_mini.webp" srcset="/peresklad/static/foto/malye/kompyuter_mini.webp 640w, /peresklad/static/foto/kompyuter_mini.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Мини-компьютер офисный" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/kompyuter_mini_5b24e13b76.avif 384w, /peresklad/static/gotovo/foto/640/kompyuter_mini_5b24e13b76.avif 640w, /peresklad/static/gotovo/foto/1200/kompyuter_mini_5b24e13b76.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/kompyuter_mini.webp" srcset="/peresklad/static/foto/malye/kompyuter_mini.webp 640w, /peresklad/static/foto/kompyuter_mini.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Мини-компьютер офисный" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Электроника</span>
@@ -773,7 +845,6 @@
       <p class="tsennik">11 200 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/kompyuter_mini/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-kompyuter_mini">
@@ -787,7 +858,12 @@
 </article><article class="kartochka" id="tovar-zhilet">
   <a class="tovar-ssylka" href="/peresklad/tovar/zhilet/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/zhilet.webp" srcset="/peresklad/static/foto/malye/zhilet.webp 640w, /peresklad/static/foto/zhilet.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Жилет сигнальный" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/zhilet_b91b8dc9a6.avif 384w, /peresklad/static/gotovo/foto/640/zhilet_b91b8dc9a6.avif 640w, /peresklad/static/gotovo/foto/1200/zhilet_b91b8dc9a6.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/zhilet.webp" srcset="/peresklad/static/foto/malye/zhilet.webp 640w, /peresklad/static/foto/zhilet.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Жилет сигнальный" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie novoe"><i></i>Новое</span>
     </div>
     <div class="svedeniya"><span class="razdel">Одежда</span>
@@ -796,7 +872,6 @@
       <p class="tsennik">390 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/zhilet/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-zhilet">
@@ -810,7 +885,12 @@
 </article><article class="kartochka" id="tovar-perforator">
   <a class="tovar-ssylka" href="/peresklad/tovar/perforator/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/perforator.webp" srcset="/peresklad/static/foto/malye/perforator.webp 640w, /peresklad/static/foto/perforator.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Перфоратор сетевой" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/perforator_6375f0e0cc.avif 384w, /peresklad/static/gotovo/foto/640/perforator_6375f0e0cc.avif 640w, /peresklad/static/gotovo/foto/1200/perforator_6375f0e0cc.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/perforator.webp" srcset="/peresklad/static/foto/malye/perforator.webp 640w, /peresklad/static/foto/perforator.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Перфоратор сетевой" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Инструменты</span>
@@ -819,7 +899,6 @@
       <p class="tsennik">6 200 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/perforator/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-perforator">
@@ -833,7 +912,12 @@
 </article><article class="kartochka" id="tovar-ekskavator_krasnyi">
   <a class="tovar-ssylka" href="/peresklad/tovar/ekskavator_krasnyi/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/ekskavator_krasnyi.webp" srcset="/peresklad/static/foto/malye/ekskavator_krasnyi.webp 640w, /peresklad/static/foto/ekskavator_krasnyi.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Мини-экскаватор на гусеницах" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/ekskavator_krasnyi_3dd5a0b372.avif 384w, /peresklad/static/gotovo/foto/640/ekskavator_krasnyi_3dd5a0b372.avif 640w, /peresklad/static/gotovo/foto/1200/ekskavator_krasnyi_3dd5a0b372.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/ekskavator_krasnyi.webp" srcset="/peresklad/static/foto/malye/ekskavator_krasnyi.webp 640w, /peresklad/static/foto/ekskavator_krasnyi.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Мини-экскаватор на гусеницах" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Спецтехника</span>
@@ -842,7 +926,6 @@
       <p class="tsennik">780 000 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/ekskavator_krasnyi/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-ekskavator_krasnyi">
@@ -856,7 +939,12 @@
 </article><article class="kartochka" id="tovar-brus">
   <a class="tovar-ssylka" href="/peresklad/tovar/brus/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/brus.webp" srcset="/peresklad/static/foto/malye/brus.webp 640w, /peresklad/static/foto/brus.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Брус сосновый" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/brus_e209d1796f.avif 384w, /peresklad/static/gotovo/foto/640/brus_e209d1796f.avif 640w, /peresklad/static/gotovo/foto/1200/brus_e209d1796f.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/brus.webp" srcset="/peresklad/static/foto/malye/brus.webp 640w, /peresklad/static/foto/brus.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Брус сосновый" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie novoe"><i></i>Новое</span>
     </div>
     <div class="svedeniya"><span class="razdel">Материалы</span>
@@ -865,7 +953,6 @@
       <p class="tsennik">16 800 ₽<small> / м³</small></p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/brus/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-brus">
@@ -879,7 +966,12 @@
 </article><article class="kartochka" id="tovar-stanok">
   <a class="tovar-ssylka" href="/peresklad/tovar/stanok/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/stanok.webp" srcset="/peresklad/static/foto/malye/stanok.webp 640w, /peresklad/static/foto/stanok.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Станок сверлильный настольный" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/stanok_de8a461822.avif 384w, /peresklad/static/gotovo/foto/640/stanok_de8a461822.avif 640w, /peresklad/static/gotovo/foto/1200/stanok_de8a461822.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/stanok.webp" srcset="/peresklad/static/foto/malye/stanok.webp 640w, /peresklad/static/foto/stanok.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Станок сверлильный настольный" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Оборудование</span>
@@ -888,7 +980,6 @@
       <p class="tsennik">13 400 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/stanok/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-stanok">
@@ -902,7 +993,12 @@
 </article><article class="kartochka" id="tovar-pila_zelenaya">
   <a class="tovar-ssylka" href="/peresklad/tovar/pila_zelenaya/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/pila_zelenaya.webp" srcset="/peresklad/static/foto/malye/pila_zelenaya.webp 640w, /peresklad/static/foto/pila_zelenaya.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Пила дисковая" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/pila_zelenaya_a5145cf586.avif 384w, /peresklad/static/gotovo/foto/640/pila_zelenaya_a5145cf586.avif 640w, /peresklad/static/gotovo/foto/1200/pila_zelenaya_a5145cf586.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/pila_zelenaya.webp" srcset="/peresklad/static/foto/malye/pila_zelenaya.webp 640w, /peresklad/static/foto/pila_zelenaya.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Пила дисковая" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Инструменты</span>
@@ -911,7 +1007,6 @@
       <p class="tsennik">3 600 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/pila_zelenaya/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-pila_zelenaya">
@@ -925,7 +1020,12 @@
 </article><article class="kartochka" id="tovar-lar_gluhoi">
   <a class="tovar-ssylka" href="/peresklad/tovar/lar_gluhoi/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/lar_gluhoi.webp" srcset="/peresklad/static/foto/malye/lar_gluhoi.webp 640w, /peresklad/static/foto/lar_gluhoi.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Ларь морозильный" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/lar_gluhoi_d3a1563dd5.avif 384w, /peresklad/static/gotovo/foto/640/lar_gluhoi_d3a1563dd5.avif 640w, /peresklad/static/gotovo/foto/1200/lar_gluhoi_d3a1563dd5.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/lar_gluhoi.webp" srcset="/peresklad/static/foto/malye/lar_gluhoi.webp 640w, /peresklad/static/foto/lar_gluhoi.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Ларь морозильный" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Холодильное</span>
@@ -934,7 +1034,6 @@
       <p class="tsennik">16 800 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/lar_gluhoi/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-lar_gluhoi">
@@ -948,7 +1047,12 @@
 </article><article class="kartochka" id="tovar-monitor">
   <a class="tovar-ssylka" href="/peresklad/tovar/monitor/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/monitor.webp" srcset="/peresklad/static/foto/malye/monitor.webp 640w, /peresklad/static/foto/monitor.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Монитор офисный" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/monitor_ee30326bc4.avif 384w, /peresklad/static/gotovo/foto/640/monitor_ee30326bc4.avif 640w, /peresklad/static/gotovo/foto/1200/monitor_ee30326bc4.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/monitor.webp" srcset="/peresklad/static/foto/malye/monitor.webp 640w, /peresklad/static/foto/monitor.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Монитор офисный" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Электроника</span>
@@ -957,7 +1061,6 @@
       <p class="tsennik">6 400 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/monitor/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-monitor">
@@ -971,7 +1074,12 @@
 </article><article class="kartochka" id="tovar-botinki_chernye">
   <a class="tovar-ssylka" href="/peresklad/tovar/botinki_chernye/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/botinki_chernye.webp" srcset="/peresklad/static/foto/malye/botinki_chernye.webp 640w, /peresklad/static/foto/botinki_chernye.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Ботинки рабочие кожаные" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/botinki_chernye_c7ebbd77cb.avif 384w, /peresklad/static/gotovo/foto/640/botinki_chernye_c7ebbd77cb.avif 640w, /peresklad/static/gotovo/foto/1200/botinki_chernye_c7ebbd77cb.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/botinki_chernye.webp" srcset="/peresklad/static/foto/malye/botinki_chernye.webp 640w, /peresklad/static/foto/botinki_chernye.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Ботинки рабочие кожаные" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie novoe"><i></i>Новое</span>
     </div>
     <div class="svedeniya"><span class="razdel">Одежда</span>
@@ -980,7 +1088,6 @@
       <p class="tsennik">2 950 ₽<small> / пара</small></p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/botinki_chernye/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-botinki_chernye">
@@ -994,7 +1101,12 @@
 </article><article class="kartochka" id="tovar-truba">
   <a class="tovar-ssylka" href="/peresklad/tovar/truba/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/truba.webp" srcset="/peresklad/static/foto/malye/truba.webp 640w, /peresklad/static/foto/truba.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Труба профильная квадратная" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/truba_2d0e983267.avif 384w, /peresklad/static/gotovo/foto/640/truba_2d0e983267.avif 640w, /peresklad/static/gotovo/foto/1200/truba_2d0e983267.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/truba.webp" srcset="/peresklad/static/foto/malye/truba.webp 640w, /peresklad/static/foto/truba.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Труба профильная квадратная" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie novoe"><i></i>Новое</span>
     </div>
     <div class="svedeniya"><span class="razdel">Материалы</span>
@@ -1003,7 +1115,6 @@
       <p class="tsennik">148 ₽<small> / м</small></p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/truba/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-truba">
@@ -1017,7 +1128,12 @@
 </article><article class="kartochka" id="tovar-shkaf_belyi">
   <a class="tovar-ssylka" href="/peresklad/tovar/shkaf_belyi/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/shkaf_belyi.webp" srcset="/peresklad/static/foto/malye/shkaf_belyi.webp 640w, /peresklad/static/foto/shkaf_belyi.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Шкаф холодильный" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/shkaf_belyi_addcc78d1f.avif 384w, /peresklad/static/gotovo/foto/640/shkaf_belyi_addcc78d1f.avif 640w, /peresklad/static/gotovo/foto/1200/shkaf_belyi_addcc78d1f.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/shkaf_belyi.webp" srcset="/peresklad/static/foto/malye/shkaf_belyi.webp 640w, /peresklad/static/foto/shkaf_belyi.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Шкаф холодильный" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Холодильное</span>
@@ -1026,7 +1142,6 @@
       <p class="tsennik">23 800 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/shkaf_belyi/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-shkaf_belyi">
@@ -1040,7 +1155,12 @@
 </article><article class="kartochka" id="tovar-drel_zheltaya">
   <a class="tovar-ssylka" href="/peresklad/tovar/drel_zheltaya/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/drel_zheltaya.webp" srcset="/peresklad/static/foto/malye/drel_zheltaya.webp 640w, /peresklad/static/foto/drel_zheltaya.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Дрель-шуруповёрт" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/drel_zheltaya_4ba13eb543.avif 384w, /peresklad/static/gotovo/foto/640/drel_zheltaya_4ba13eb543.avif 640w, /peresklad/static/gotovo/foto/1200/drel_zheltaya_4ba13eb543.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/drel_zheltaya.webp" srcset="/peresklad/static/foto/malye/drel_zheltaya.webp 640w, /peresklad/static/foto/drel_zheltaya.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Дрель-шуруповёрт" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Инструменты</span>
@@ -1049,7 +1169,6 @@
       <p class="tsennik">4 200 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/drel_zheltaya/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-drel_zheltaya">
@@ -1063,7 +1182,12 @@
 </article><article class="kartochka" id="tovar-katok">
   <a class="tovar-ssylka" href="/peresklad/tovar/katok/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/katok.webp" srcset="/peresklad/static/foto/malye/katok.webp 640w, /peresklad/static/foto/katok.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Каток дорожный тандемный" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/katok_8c473d895f.avif 384w, /peresklad/static/gotovo/foto/640/katok_8c473d895f.avif 640w, /peresklad/static/gotovo/foto/1200/katok_8c473d895f.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/katok.webp" srcset="/peresklad/static/foto/malye/katok.webp 640w, /peresklad/static/foto/katok.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Каток дорожный тандемный" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Спецтехника</span>
@@ -1072,7 +1196,6 @@
       <p class="tsennik">985 000 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/katok/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-katok">
@@ -1086,7 +1209,12 @@
 </article><article class="kartochka" id="tovar-noutbuk">
   <a class="tovar-ssylka" href="/peresklad/tovar/noutbuk/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/noutbuk.webp" srcset="/peresklad/static/foto/malye/noutbuk.webp 640w, /peresklad/static/foto/noutbuk.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Ноутбук офисный" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/noutbuk_2509c6ac95.avif 384w, /peresklad/static/gotovo/foto/640/noutbuk_2509c6ac95.avif 640w, /peresklad/static/gotovo/foto/1200/noutbuk_2509c6ac95.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/noutbuk.webp" srcset="/peresklad/static/foto/malye/noutbuk.webp 640w, /peresklad/static/foto/noutbuk.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Ноутбук офисный" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Электроника</span>
@@ -1095,7 +1223,6 @@
       <p class="tsennik">16 900 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/noutbuk/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-noutbuk">
@@ -1109,7 +1236,12 @@
 </article><article class="kartochka" id="tovar-polukombinezon">
   <a class="tovar-ssylka" href="/peresklad/tovar/polukombinezon/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/polukombinezon.webp" srcset="/peresklad/static/foto/malye/polukombinezon.webp 640w, /peresklad/static/foto/polukombinezon.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Полукомбинезон рабочий" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/polukombinezon_f56fa5e683.avif 384w, /peresklad/static/gotovo/foto/640/polukombinezon_f56fa5e683.avif 640w, /peresklad/static/gotovo/foto/1200/polukombinezon_f56fa5e683.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/polukombinezon.webp" srcset="/peresklad/static/foto/malye/polukombinezon.webp 640w, /peresklad/static/foto/polukombinezon.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Полукомбинезон рабочий" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie novoe"><i></i>Новое</span>
     </div>
     <div class="svedeniya"><span class="razdel">Одежда</span>
@@ -1118,7 +1250,6 @@
       <p class="tsennik">2 050 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/polukombinezon/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-polukombinezon">
@@ -1132,7 +1263,12 @@
 </article><article class="kartochka" id="tovar-kompressor_krasnyi">
   <a class="tovar-ssylka" href="/peresklad/tovar/kompressor_krasnyi/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/kompressor_krasnyi.webp" srcset="/peresklad/static/foto/malye/kompressor_krasnyi.webp 640w, /peresklad/static/foto/kompressor_krasnyi.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Компрессор воздушный" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/kompressor_krasnyi_946aa952ea.avif 384w, /peresklad/static/gotovo/foto/640/kompressor_krasnyi_946aa952ea.avif 640w, /peresklad/static/gotovo/foto/1200/kompressor_krasnyi_946aa952ea.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/kompressor_krasnyi.webp" srcset="/peresklad/static/foto/malye/kompressor_krasnyi.webp 640w, /peresklad/static/foto/kompressor_krasnyi.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Компрессор воздушный" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Оборудование</span>
@@ -1141,7 +1277,6 @@
       <p class="tsennik">8 400 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/kompressor_krasnyi/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-kompressor_krasnyi">
@@ -1155,7 +1290,12 @@
 </article><article class="kartochka" id="tovar-pila_pogruzhnaya">
   <a class="tovar-ssylka" href="/peresklad/tovar/pila_pogruzhnaya/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/pila_pogruzhnaya.webp" srcset="/peresklad/static/foto/malye/pila_pogruzhnaya.webp 640w, /peresklad/static/foto/pila_pogruzhnaya.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Пила погружная" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/pila_pogruzhnaya_9d468083c2.avif 384w, /peresklad/static/gotovo/foto/640/pila_pogruzhnaya_9d468083c2.avif 640w, /peresklad/static/gotovo/foto/1200/pila_pogruzhnaya_9d468083c2.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/pila_pogruzhnaya.webp" srcset="/peresklad/static/foto/malye/pila_pogruzhnaya.webp 640w, /peresklad/static/foto/pila_pogruzhnaya.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Пила погружная" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Инструменты</span>
@@ -1164,7 +1304,6 @@
       <p class="tsennik">14 200 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/pila_pogruzhnaya/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-pila_pogruzhnaya">
@@ -1178,7 +1317,12 @@
 </article><article class="kartochka" id="tovar-vitrina_nastolnaya">
   <a class="tovar-ssylka" href="/peresklad/tovar/vitrina_nastolnaya/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/vitrina_nastolnaya.webp" srcset="/peresklad/static/foto/malye/vitrina_nastolnaya.webp 640w, /peresklad/static/foto/vitrina_nastolnaya.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Витрина холодильная настольная" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/vitrina_nastolnaya_abfaa0c951.avif 384w, /peresklad/static/gotovo/foto/640/vitrina_nastolnaya_abfaa0c951.avif 640w, /peresklad/static/gotovo/foto/1200/vitrina_nastolnaya_abfaa0c951.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/vitrina_nastolnaya.webp" srcset="/peresklad/static/foto/malye/vitrina_nastolnaya.webp 640w, /peresklad/static/foto/vitrina_nastolnaya.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Витрина холодильная настольная" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Холодильное</span>
@@ -1187,7 +1331,6 @@
       <p class="tsennik">21 500 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/vitrina_nastolnaya/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-vitrina_nastolnaya">
@@ -1201,7 +1344,12 @@
 </article><article class="kartochka" id="tovar-marshrutizator_belyi">
   <a class="tovar-ssylka" href="/peresklad/tovar/marshrutizator_belyi/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/marshrutizator_belyi.webp" srcset="/peresklad/static/foto/malye/marshrutizator_belyi.webp 640w, /peresklad/static/foto/marshrutizator_belyi.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Маршрутизатор Wi-Fi" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/marshrutizator_belyi_77223fd67d.avif 384w, /peresklad/static/gotovo/foto/640/marshrutizator_belyi_77223fd67d.avif 640w, /peresklad/static/gotovo/foto/1200/marshrutizator_belyi_77223fd67d.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/marshrutizator_belyi.webp" srcset="/peresklad/static/foto/malye/marshrutizator_belyi.webp 640w, /peresklad/static/foto/marshrutizator_belyi.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Маршрутизатор Wi-Fi" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Электроника</span>
@@ -1210,7 +1358,6 @@
       <p class="tsennik">950 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/marshrutizator_belyi/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-marshrutizator_belyi">
@@ -1224,7 +1371,12 @@
 </article><article class="kartochka" id="tovar-kurtka_pesochnaya">
   <a class="tovar-ssylka" href="/peresklad/tovar/kurtka_pesochnaya/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/kurtka_pesochnaya.webp" srcset="/peresklad/static/foto/malye/kurtka_pesochnaya.webp 640w, /peresklad/static/foto/kurtka_pesochnaya.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Куртка рабочая из канваса" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/kurtka_pesochnaya_da3555f17a.avif 384w, /peresklad/static/gotovo/foto/640/kurtka_pesochnaya_da3555f17a.avif 640w, /peresklad/static/gotovo/foto/1200/kurtka_pesochnaya_da3555f17a.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/kurtka_pesochnaya.webp" srcset="/peresklad/static/foto/malye/kurtka_pesochnaya.webp 640w, /peresklad/static/foto/kurtka_pesochnaya.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Куртка рабочая из канваса" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie novoe"><i></i>Новое</span>
     </div>
     <div class="svedeniya"><span class="razdel">Одежда</span>
@@ -1233,7 +1385,6 @@
       <p class="tsennik">2 800 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/kurtka_pesochnaya/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-kurtka_pesochnaya">
@@ -1247,7 +1398,12 @@
 </article><article class="kartochka" id="tovar-shlifmashina">
   <a class="tovar-ssylka" href="/peresklad/tovar/shlifmashina/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/shlifmashina.webp" srcset="/peresklad/static/foto/malye/shlifmashina.webp 640w, /peresklad/static/foto/shlifmashina.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Машина углошлифовальная" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/shlifmashina_48f1f32c51.avif 384w, /peresklad/static/gotovo/foto/640/shlifmashina_48f1f32c51.avif 640w, /peresklad/static/gotovo/foto/1200/shlifmashina_48f1f32c51.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/shlifmashina.webp" srcset="/peresklad/static/foto/malye/shlifmashina.webp 640w, /peresklad/static/foto/shlifmashina.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Машина углошлифовальная" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Инструменты</span>
@@ -1256,7 +1412,6 @@
       <p class="tsennik">3 100 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/shlifmashina/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-shlifmashina">
@@ -1270,7 +1425,12 @@
 </article><article class="kartochka" id="tovar-lom_mednyi">
   <a class="tovar-ssylka" href="/peresklad/tovar/lom_mednyi/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/lom_mednyi.webp" srcset="/peresklad/static/foto/malye/lom_mednyi.webp 640w, /peresklad/static/foto/lom_mednyi.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Лом меди трубный" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/lom_mednyi_84a93fabc8.avif 384w, /peresklad/static/gotovo/foto/640/lom_mednyi_84a93fabc8.avif 640w, /peresklad/static/gotovo/foto/1200/lom_mednyi_84a93fabc8.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/lom_mednyi.webp" srcset="/peresklad/static/foto/malye/lom_mednyi.webp 640w, /peresklad/static/foto/lom_mednyi.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Лом меди трубный" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Материалы</span>
@@ -1279,7 +1439,6 @@
       <p class="tsennik">670 ₽<small> / кг</small></p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/lom_mednyi/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-lom_mednyi">
@@ -1293,7 +1452,12 @@
 </article><article class="kartochka" id="tovar-kommutator_kompaktnyi">
   <a class="tovar-ssylka" href="/peresklad/tovar/kommutator_kompaktnyi/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/kommutator_kompaktnyi.webp" srcset="/peresklad/static/foto/malye/kommutator_kompaktnyi.webp 640w, /peresklad/static/foto/kommutator_kompaktnyi.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Коммутатор сетевой" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/kommutator_kompaktnyi_359b8e157e.avif 384w, /peresklad/static/gotovo/foto/640/kommutator_kompaktnyi_359b8e157e.avif 640w, /peresklad/static/gotovo/foto/1200/kommutator_kompaktnyi_359b8e157e.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/kommutator_kompaktnyi.webp" srcset="/peresklad/static/foto/malye/kommutator_kompaktnyi.webp 640w, /peresklad/static/foto/kommutator_kompaktnyi.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Коммутатор сетевой" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Электроника</span>
@@ -1302,7 +1466,6 @@
       <p class="tsennik">1 950 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/kommutator_kompaktnyi/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-kommutator_kompaktnyi">
@@ -1316,7 +1479,12 @@
 </article><article class="kartochka" id="tovar-pila_tortsovochnaya">
   <a class="tovar-ssylka" href="/peresklad/tovar/pila_tortsovochnaya/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/pila_tortsovochnaya.webp" srcset="/peresklad/static/foto/malye/pila_tortsovochnaya.webp 640w, /peresklad/static/foto/pila_tortsovochnaya.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Пила торцовочная" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/pila_tortsovochnaya_f511b82d04.avif 384w, /peresklad/static/gotovo/foto/640/pila_tortsovochnaya_f511b82d04.avif 640w, /peresklad/static/gotovo/foto/1200/pila_tortsovochnaya_f511b82d04.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/pila_tortsovochnaya.webp" srcset="/peresklad/static/foto/malye/pila_tortsovochnaya.webp 640w, /peresklad/static/foto/pila_tortsovochnaya.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Пила торцовочная" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Инструменты</span>
@@ -1325,7 +1493,6 @@
       <p class="tsennik">15 700 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/pila_tortsovochnaya/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-pila_tortsovochnaya">
@@ -1339,7 +1506,12 @@
 </article><article class="kartochka" id="tovar-lobzik">
   <a class="tovar-ssylka" href="/peresklad/tovar/lobzik/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/lobzik.webp" srcset="/peresklad/static/foto/malye/lobzik.webp 640w, /peresklad/static/foto/lobzik.webp 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Лобзик электрический" width="600" height="450" loading="lazy">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/lobzik_0854509daf.avif 384w, /peresklad/static/gotovo/foto/640/lobzik_0854509daf.avif 640w, /peresklad/static/gotovo/foto/1200/lobzik_0854509daf.avif 1200w" sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw">
+        <img src="/peresklad/static/foto/lobzik.webp" srcset="/peresklad/static/foto/malye/lobzik.webp 640w, /peresklad/static/foto/lobzik.webp 1200w"
+          sizes="(max-width:720px) 46vw, (max-width:1020px) 30vw, 23vw" alt="Лобзик электрический" width="600" height="450" loading="lazy" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Инструменты</span>
@@ -1348,7 +1520,6 @@
       <p class="tsennik">2 950 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/lobzik/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/katalog/?na_stranitse=50&amp;stranitsa=1#tovar-lobzik">
@@ -1362,12 +1533,8 @@
 </article></div>
   <div class="niz-kataloga"><span class="diapazon-stranitsy">1–50 из 100</span>
     <nav class="stranitsy" aria-label="Страницы каталога">
-  
-  
     <a href="/peresklad/katalog/na_stranitse_50/stranitsa_1/#katalog" aria-label="Страница 1" aria-current="page">1</a>
-  
     <a href="/peresklad/katalog/na_stranitse_50/stranitsa_2/#katalog" aria-label="Страница 2" >2</a>
-  
   <a href="/peresklad/katalog/na_stranitse_50/stranitsa_2/#katalog" aria-label="Следующая страница"><svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
   <path d="m9 5 7 7-7 7"/>
 </svg></a>
@@ -1375,11 +1542,9 @@
   <span>На странице</span>
   <div class="varianty-razmera">
     <a href="/peresklad/katalog/na_stranitse_25/#katalog" aria-label="Товаров на странице: 25" >25</a>
-  
     <a href="/peresklad/katalog/na_stranitse_50/#katalog" aria-label="Товаров на странице: 50" aria-current="true">50</a>
   </div>
 </nav></div>
-  
 </section>
 </main>
   <footer class="podval"><div class="obolochka podval-ryad">
@@ -1391,5 +1556,4 @@
   <path d="M12 20V4m-6 6 6-6 6 6"/>
 </svg></a></div></footer>
   <div role="status" aria-live="polite" class="uvedomlenie" id="status" data-oshibka="Не удалось сохранить изменение. Попробуй ещё раз."></div>
-  
 </body></html>

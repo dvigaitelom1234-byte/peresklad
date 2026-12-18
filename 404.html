@@ -1,61 +1,51 @@
-
-
-
 <!doctype html>
 <html lang="ru" data-palitra="sinyaya">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="/peresklad/static/skripty/vosstanovit_temu.js" data-klyuch="peresklad_tema"></script>
+  <script data-klyuch="peresklad_tema">{
+  const klyuch = document.currentScript.dataset.klyuch + '=';
+  const vosstanovit = () => {
+    const zapis = document.cookie.split(/;\s*/).find(chast => chast.startsWith(klyuch));
+    const tema = zapis?.slice(klyuch.length);
+    if (tema === 'dark' || tema === 'light') document.documentElement.dataset.tema = tema;
+    else delete document.documentElement.dataset.tema;
+  };
+  vosstanovit();
+  window.addEventListener('pageshow', sobytie => {
+    if (sobytie.persisted) vosstanovit();
+  });
+}
+</script>
   <title>Страница не найдена | Пересклад</title>
   <meta name="description" content="Каталог складских остатков: оборудование, электроника, одежда, инструменты и материалы.">
   <link rel="icon" type="image/x-icon" href="/peresklad/static/znachok_sinii.ico">
-  
-  
-  <link rel="preload" href="/peresklad/static/shrift/source_sans_3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/peresklad/static/gotovo/shrift/source_sans_3.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face {
       font-family: "Source Sans 3";
-      src: url("/peresklad/static/shrift/source_sans_3.woff2") format("woff2");
+      src: url("/peresklad/static/gotovo/shrift/source_sans_3.woff2") format("woff2");
       font-weight: 200 900;
       font-display: optional;
     }
     :root { --osnovnoi-shrift: "Source Sans 3", Arial, sans-serif }
   </style>
-
-  
-  <link rel="preload" href="/peresklad/static/shrift/rubik.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/peresklad/static/gotovo/shrift/rubik.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face {
       font-family: "Rubik";
-      src: url("/peresklad/static/shrift/rubik.woff2") format("woff2");
+      src: url("/peresklad/static/gotovo/shrift/rubik.woff2") format("woff2");
       font-weight: 300 900;
       font-display: optional;
     }
     :root { --zagolovochnyi-shrift: "Rubik", Arial, sans-serif }
   </style>
-
-  
-  <link rel="stylesheet" href="/peresklad/static/stili/palitra.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/palitry/sinyaya.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/osnova.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/shapka.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/deistviya.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/oblozhka.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/katalog.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/kartochka.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/upravlenie.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/tovar.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/profil.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/telefon.css">
-  <script type="module" src="/peresklad/static/skripty/obnovit_posle_vozvrata.js"></script>
-  <script type="module" src="/peresklad/static/skripty/main.js"></script>
+  <link rel="stylesheet" href="/peresklad/static/gotovo/sait.css?v=88bb5911a3">
+  <script type="module" src="/peresklad/static/gotovo/skripty/main.js?v=172dc2f441"></script>
 </head>
 <body id="verh">
-  
   <a class="propusk" href="#osnovnoe">Перейти к товарам</a>
   <header class="shapka" data-porog-prokrutki="12">
   <div class="obolochka shapka-ryad">
-    
 <a class="marka" href="/peresklad/" aria-label="Пересклад — Главная">
   <span class="emblema"><svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
   <path d="m2.8 7.3 9.2-5 9.2 5-9.2 5z M3 11.6l9 5 9-5 M3 16l9 5 9-5"/>
@@ -96,5 +86,4 @@
   <path d="M12 20V4m-6 6 6-6 6 6"/>
 </svg></a></div></footer>
   <div role="status" aria-live="polite" class="uvedomlenie" id="status" data-oshibka="Не удалось сохранить изменение. Попробуй ещё раз."></div>
-  
 </body></html>

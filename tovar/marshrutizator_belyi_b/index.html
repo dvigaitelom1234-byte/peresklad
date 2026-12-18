@@ -1,61 +1,51 @@
-
-
-
 <!doctype html>
 <html lang="ru" data-palitra="sinyaya">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="/peresklad/static/skripty/vosstanovit_temu.js" data-klyuch="peresklad_tema"></script>
+  <script data-klyuch="peresklad_tema">{
+  const klyuch = document.currentScript.dataset.klyuch + '=';
+  const vosstanovit = () => {
+    const zapis = document.cookie.split(/;\s*/).find(chast => chast.startsWith(klyuch));
+    const tema = zapis?.slice(klyuch.length);
+    if (tema === 'dark' || tema === 'light') document.documentElement.dataset.tema = tema;
+    else delete document.documentElement.dataset.tema;
+  };
+  vosstanovit();
+  window.addEventListener('pageshow', sobytie => {
+    if (sobytie.persisted) vosstanovit();
+  });
+}
+</script>
   <title>Маршрутизатор Wi-Fi — Wi-Fi 5, 1 Гбит/с | Пересклад</title>
   <meta name="description" content="Белый настольный роутер с двумя антеннами для проводной и беспроводной сети.">
   <link rel="icon" type="image/x-icon" href="/peresklad/static/znachok_sinii.ico">
-  
-  
-  <link rel="preload" href="/peresklad/static/shrift/source_sans_3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/peresklad/static/gotovo/shrift/source_sans_3.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face {
       font-family: "Source Sans 3";
-      src: url("/peresklad/static/shrift/source_sans_3.woff2") format("woff2");
+      src: url("/peresklad/static/gotovo/shrift/source_sans_3.woff2") format("woff2");
       font-weight: 200 900;
       font-display: optional;
     }
     :root { --osnovnoi-shrift: "Source Sans 3", Arial, sans-serif }
   </style>
-
-  
-  <link rel="preload" href="/peresklad/static/shrift/rubik.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/peresklad/static/gotovo/shrift/rubik.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face {
       font-family: "Rubik";
-      src: url("/peresklad/static/shrift/rubik.woff2") format("woff2");
+      src: url("/peresklad/static/gotovo/shrift/rubik.woff2") format("woff2");
       font-weight: 300 900;
       font-display: optional;
     }
     :root { --zagolovochnyi-shrift: "Rubik", Arial, sans-serif }
   </style>
-
-  
-  <link rel="stylesheet" href="/peresklad/static/stili/palitra.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/palitry/sinyaya.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/osnova.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/shapka.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/deistviya.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/oblozhka.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/katalog.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/kartochka.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/upravlenie.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/tovar.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/profil.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/telefon.css">
-  <script type="module" src="/peresklad/static/skripty/obnovit_posle_vozvrata.js"></script>
-  <script type="module" src="/peresklad/static/skripty/main.js"></script>
+  <link rel="stylesheet" href="/peresklad/static/gotovo/sait.css?v=88bb5911a3">
+  <script type="module" src="/peresklad/static/gotovo/skripty/main.js?v=172dc2f441"></script>
 </head>
 <body id="verh">
-  
   <a class="propusk" href="#osnovnoe">Перейти к товарам</a>
   <header class="shapka" data-porog-prokrutki="12">
   <div class="obolochka shapka-ryad">
-    
 <a class="marka" href="/peresklad/" aria-label="Пересклад — Главная">
   <span class="emblema"><svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
   <path d="m2.8 7.3 9.2-5 9.2 5-9.2 5z M3 11.6l9 5 9-5 M3 16l9 5 9-5"/>
@@ -91,8 +81,12 @@
   <path d="m9 5 7 7-7 7"/>
 </svg><a href="/peresklad/katalog/kategoriya_elektronika/#katalog">Электроника</a></nav>
 <article class="podrobno" id="tovar-marshrutizator_belyi_b">
-  <div class="glavnoe-foto"><img src="/peresklad/static/foto/marshrutizator_belyi.webp" alt="Маршрутизатор Wi-Fi">
-
+  <div class="glavnoe-foto">
+    <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/marshrutizator_belyi_77223fd67d.avif 384w, /peresklad/static/gotovo/foto/640/marshrutizator_belyi_77223fd67d.avif 640w, /peresklad/static/gotovo/foto/1200/marshrutizator_belyi_77223fd67d.avif 1200w" sizes="(max-width:720px) 94vw, (min-width:1536px) 732px, 49vw">
+      <img src="/peresklad/static/foto/marshrutizator_belyi.webp" alt="Маршрутизатор Wi-Fi" fetchpriority="high">
+    </picture>
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/marshrutizator_belyi_b/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/tovar/marshrutizator_belyi_b/#tovar-marshrutizator_belyi_b">
@@ -102,7 +96,8 @@
   <path d="M20.3 4.8a5.2 5.2 0 0 0-7.4 0l-.9 1-.9-1a5.2 5.2 0 0 0-7.4 7.3L12 20l8.3-7.9a5.2 5.2 0 0 0 0-7.3Z"/>
 </svg>
   </button>
-</form></div>
+</form>
+  </div>
   <div class="podrobno-tekst">
     <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     <h1>Маршрутизатор Wi-Fi</h1><p class="artikul">Артикул ПС-1194</p>
@@ -118,8 +113,6 @@
   </div>
 </article><section class="svyaz" id="svyaz">
   <h2>Вопрос продавцу</h2>
-  
-  
   <form method="post" action="/peresklad/vopros/marshrutizator_belyi_b/#svyaz">
     <input type="hidden" name="zashchita" value=""><input type="hidden" name="klyuch" value="">
     <div class="kontakty"><label class="pole">Твоё имя<input name="imya" autocomplete="given-name" required maxlength="80" value=""></label>
@@ -140,5 +133,4 @@
   <path d="M12 20V4m-6 6 6-6 6 6"/>
 </svg></a></div></footer>
   <div role="status" aria-live="polite" class="uvedomlenie" id="status" data-oshibka="Не удалось сохранить изменение. Попробуй ещё раз."></div>
-  
 </body></html>

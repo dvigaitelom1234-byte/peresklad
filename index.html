@@ -1,77 +1,62 @@
-
-
-
 <!doctype html>
 <html lang="ru" data-palitra="sinyaya">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="/peresklad/static/skripty/vosstanovit_temu.js" data-klyuch="peresklad_tema"></script>
+  <script data-klyuch="peresklad_tema">{
+  const klyuch = document.currentScript.dataset.klyuch + '=';
+  const vosstanovit = () => {
+    const zapis = document.cookie.split(/;\s*/).find(chast => chast.startsWith(klyuch));
+    const tema = zapis?.slice(klyuch.length);
+    if (tema === 'dark' || tema === 'light') document.documentElement.dataset.tema = tema;
+    else delete document.documentElement.dataset.tema;
+  };
+  vosstanovit();
+  window.addEventListener('pageshow', sobytie => {
+    if (sobytie.persisted) vosstanovit();
+  });
+}
+</script>
   <title>Техника и вещи со склада | Пересклад</title>
   <meta name="description" content="Распродаём запасы бизнеса. В карточке товара можно посмотреть остаток и задать вопрос продавцу.">
   <link rel="icon" type="image/x-icon" href="/peresklad/static/znachok_sinii.ico">
-  
-  
-  <link rel="preload" href="/peresklad/static/shrift/source_sans_3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/peresklad/static/gotovo/shrift/source_sans_3.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face {
       font-family: "Source Sans 3";
-      src: url("/peresklad/static/shrift/source_sans_3.woff2") format("woff2");
+      src: url("/peresklad/static/gotovo/shrift/source_sans_3.woff2") format("woff2");
       font-weight: 200 900;
       font-display: optional;
     }
     :root { --osnovnoi-shrift: "Source Sans 3", Arial, sans-serif }
   </style>
-
-  
-  <link rel="preload" href="/peresklad/static/shrift/rubik.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/peresklad/static/gotovo/shrift/rubik.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face {
       font-family: "Rubik";
-      src: url("/peresklad/static/shrift/rubik.woff2") format("woff2");
+      src: url("/peresklad/static/gotovo/shrift/rubik.woff2") format("woff2");
       font-weight: 300 900;
       font-display: optional;
     }
     :root { --zagolovochnyi-shrift: "Rubik", Arial, sans-serif }
   </style>
-
-  
-  <link rel="stylesheet" href="/peresklad/static/stili/palitra.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/palitry/sinyaya.css?v=00032ffef2">
-  <link rel="stylesheet" href="/peresklad/static/stili/osnova.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/shapka.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/deistviya.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/oblozhka.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/katalog.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/kartochka.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/upravlenie.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/tovar.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/profil.css">
-  <link rel="stylesheet" href="/peresklad/static/stili/telefon.css?v=5cc68dbf87">
-  <script type="module" src="/peresklad/static/skripty/obnovit_posle_vozvrata.js"></script>
-  <script type="module" src="/peresklad/static/skripty/main.js"></script>
-  
-  
+  <link rel="stylesheet" href="/peresklad/static/gotovo/sait.css?v=88bb5911a3">
+  <script type="module" src="/peresklad/static/gotovo/skripty/main.js?v=172dc2f441"></script>
   <link rel="preload" href="/peresklad/static/shrift/potock.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face {
       font-family: "Potock";
       src: url("/peresklad/static/shrift/potock.woff2") format("woff2");
       font-weight: 500;
-      font-display: block;
+      font-display: swap;
     }
     :root { --stroka-shrift: "Potock", Arial, sans-serif }
   </style>
-
-  <link rel="stylesheet" href="/peresklad/static/stili/glavnaya.css"><link rel="stylesheet" href="/peresklad/static/stili/karusel.css?v=0a24253321"><link rel="stylesheet" href="/peresklad/static/stili/pult_karuseli.css?v=22f482e737"><link rel="stylesheet" href="/peresklad/static/stili/karusel_telefon.css?v=0c0054530a"><link rel="stylesheet" href="/peresklad/static/stili/begushchaya_stroka.css?v=cf7ac2d384"><link rel="stylesheet" href="/peresklad/static/stili/istoriya.css">
-  <script type="module" src="/peresklad/static/skripty/karusel/zapustit.js?v=22f482e737"></script>
-
+  <script type="module" src="/peresklad/static/gotovo/skripty/karusel/zapustit.js?v=f6aa207ac7"></script>
 </head>
 <body id="verh">
-  
   <a class="propusk" href="#osnovnoe">Перейти к товарам</a>
   <header class="shapka" data-porog-prokrutki="12">
   <div class="obolochka shapka-ryad">
-    
 <a class="marka" href="/peresklad/" aria-label="Пересклад — Главная">
   <span class="emblema"><svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
   <path d="m2.8 7.3 9.2-5 9.2 5-9.2 5z M3 11.6l9 5 9-5 M3 16l9 5 9-5"/>
@@ -107,11 +92,14 @@
 <section class="karusel" aria-label="Категории товаров" aria-roledescription="Карусель"
          data-interval="3000" data-pauza="160" data-zapas="2">
   <div class="lenta-razdelov" id="lenta-razdelov" tabindex="0" role="group" aria-label="Категории товаров" aria-keyshortcuts="ArrowLeft ArrowRight">
-    
     <div class="slaid-razdela" role="group" aria-roledescription="Слайд" aria-label="Материалы, 1 из 7">
       <div class="obolochka"><div class="oblozhka plakat-razdela">
         <div class="tekst-slaida"><h2>Доски, брус и металл</h2><p>Пиломатериалы, фанера и металлический профиль для стройки и мастерской.</p></div>
-        <img class="predmet-slaida" src="/peresklad/static/foto/razdely/doska.webp" alt="" fetchpriority="high">
+        <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/800/razdely/doska_9a24741e3f.avif 800w">
+          <img class="predmet-slaida" src="/peresklad/static/foto/razdely/doska.webp" alt="" fetchpriority="high">
+        </picture>
         <a class="knopka knopka-oblozhki razdel-slaida" href="/peresklad/katalog/kategoriya_materialy/#katalog">Материалы <svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
   <path d="M4 12h15m-6-6 6 6-6 6"/>
 </svg></a>
@@ -120,7 +108,11 @@
     <div class="slaid-razdela" role="group" aria-roledescription="Слайд" aria-label="Инструменты, 2 из 7">
       <div class="obolochka"><div class="oblozhka plakat-razdela" data-forma="shirokaya">
         <div class="tekst-slaida"><h2>Электроинструмент</h2><p>Пилы, дрели и шлифмашины. Выбирай по мощности и типу питания.</p></div>
-        <img class="predmet-slaida" src="/peresklad/static/foto/razdely/pila.webp" alt="" loading="lazy">
+        <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/800/razdely/pila_7a0d96ce36.avif 800w">
+          <img class="predmet-slaida" src="/peresklad/static/foto/razdely/pila.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
+        </picture>
         <a class="knopka knopka-oblozhki razdel-slaida" href="/peresklad/katalog/kategoriya_instrumenty/#katalog">Инструменты <svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
   <path d="M4 12h15m-6-6 6 6-6 6"/>
 </svg></a>
@@ -129,7 +121,11 @@
     <div class="slaid-razdela" role="group" aria-roledescription="Слайд" aria-label="Холодильное, 3 из 7">
       <div class="obolochka"><div class="oblozhka plakat-razdela" data-forma="uzkaya">
         <div class="tekst-slaida"><h2>Холод для кухни</h2><p>Холодильные шкафы, морозильные лари и витрины для кухни и торгового зала.</p></div>
-        <img class="predmet-slaida" src="/peresklad/static/foto/razdely/shkaf.webp" alt="" loading="lazy">
+        <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/368/razdely/shkaf_f8ac548506.avif 368w">
+          <img class="predmet-slaida" src="/peresklad/static/foto/razdely/shkaf.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
+        </picture>
         <a class="knopka knopka-oblozhki razdel-slaida" href="/peresklad/katalog/kategoriya_holod/#katalog">Холодильное <svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
   <path d="M4 12h15m-6-6 6 6-6 6"/>
 </svg></a>
@@ -138,7 +134,11 @@
     <div class="slaid-razdela" role="group" aria-roledescription="Слайд" aria-label="Электроника, 4 из 7">
       <div class="obolochka"><div class="oblozhka plakat-razdela">
         <div class="tekst-slaida"><h2>Для офиса и сети</h2><p>Компьютеры, мониторы, роутеры и сетевые коммутаторы.</p></div>
-        <img class="predmet-slaida" src="/peresklad/static/foto/razdely/kommutator.webp" alt="" loading="lazy">
+        <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/800/razdely/kommutator_b019081659.avif 800w">
+          <img class="predmet-slaida" src="/peresklad/static/foto/razdely/kommutator.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
+        </picture>
         <a class="knopka knopka-oblozhki razdel-slaida" href="/peresklad/katalog/kategoriya_elektronika/#katalog">Электроника <svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
   <path d="M4 12h15m-6-6 6 6-6 6"/>
 </svg></a>
@@ -147,7 +147,11 @@
     <div class="slaid-razdela" role="group" aria-roledescription="Слайд" aria-label="Одежда, 5 из 7">
       <div class="obolochka"><div class="oblozhka plakat-razdela" data-forma="shirokaya">
         <div class="tekst-slaida"><h2>Одежда и обувь</h2><p>Ботинки, куртки и джинсы. Размеры указаны в карточках.</p></div>
-        <img class="predmet-slaida" src="/peresklad/static/foto/razdely/botinki.webp" alt="" loading="lazy">
+        <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/800/razdely/botinki_8202f26ac0.avif 800w">
+          <img class="predmet-slaida" src="/peresklad/static/foto/razdely/botinki.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
+        </picture>
         <a class="knopka knopka-oblozhki razdel-slaida" href="/peresklad/katalog/kategoriya_odezhda/#katalog">Одежда <svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
   <path d="M4 12h15m-6-6 6 6-6 6"/>
 </svg></a>
@@ -156,7 +160,11 @@
     <div class="slaid-razdela" role="group" aria-roledescription="Слайд" aria-label="Спецтехника, 6 из 7">
       <div class="obolochka"><div class="oblozhka plakat-razdela">
         <div class="tekst-slaida"><h2>Техника для стройки</h2><p>Погрузчики, мини-экскаваторы и виброплиты для работ на площадке.</p></div>
-        <img class="predmet-slaida" src="/peresklad/static/foto/pogruzchik_oblozhka.webp" alt="" loading="lazy">
+        <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/800/pogruzchik_oblozhka_266df70774.avif 800w">
+          <img class="predmet-slaida" src="/peresklad/static/foto/pogruzchik_oblozhka.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
+        </picture>
         <a class="knopka knopka-oblozhki razdel-slaida" href="/peresklad/katalog/kategoriya_spectehnika/#katalog">Спецтехника <svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
   <path d="M4 12h15m-6-6 6 6-6 6"/>
 </svg></a>
@@ -165,7 +173,11 @@
     <div class="slaid-razdela" role="group" aria-roledescription="Слайд" aria-label="Оборудование, 7 из 7">
       <div class="obolochka"><div class="oblozhka plakat-razdela">
         <div class="tekst-slaida"><h2>Для мастерской</h2><p>Воздушные компрессоры, станки и другое оборудование со склада.</p></div>
-        <img class="predmet-slaida" src="/peresklad/static/foto/razdely/kompressor.webp" alt="" loading="lazy">
+        <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/800/razdely/kompressor_2ae0dc3279.avif 800w">
+          <img class="predmet-slaida" src="/peresklad/static/foto/razdely/kompressor.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
+        </picture>
         <a class="knopka knopka-oblozhki razdel-slaida" href="/peresklad/katalog/kategoriya_oborudovanie/#katalog">Оборудование <svg class="znak " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
   <path d="M4 12h15m-6-6 6 6-6 6"/>
 </svg></a>
@@ -188,13 +200,16 @@
 <div class="polosy-glavnoi s-tovarami">
   <section class="vitrina" id="katalog" aria-labelledby="zagolovok-vitriny">
     <h2 id="zagolovok-vitriny">Сейчас на складе</h2>
-    
     <div class="setka">
-      
       <article class="kartochka" id="tovar-shkaf">
   <a class="tovar-ssylka" href="/peresklad/tovar/shkaf/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/shkaf.webp" srcset="/peresklad/static/foto/malye/shkaf.webp 640w, /peresklad/static/foto/shkaf.webp 1200w" sizes="(max-width:1020px) 46vw, 23vw" alt="Шкаф холодильный" width="600" height="450" loading="eager">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/shkaf_9149097e28.avif 384w, /peresklad/static/gotovo/foto/640/shkaf_9149097e28.avif 640w, /peresklad/static/gotovo/foto/1200/shkaf_9149097e28.avif 1200w" sizes="(max-width:1020px) 46vw, 23vw">
+        <img src="/peresklad/static/foto/shkaf.webp" srcset="/peresklad/static/foto/malye/shkaf.webp 640w, /peresklad/static/foto/shkaf.webp 1200w"
+          sizes="(max-width:1020px) 46vw, 23vw" alt="Шкаф холодильный" width="600" height="450" loading="eager" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Холодильное</span>
@@ -203,7 +218,6 @@
       <p class="tsennik">48 500 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/shkaf/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/#tovar-shkaf">
@@ -217,7 +231,12 @@
 </article><article class="kartochka" id="tovar-drel">
   <a class="tovar-ssylka" href="/peresklad/tovar/drel/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/drel.webp" srcset="/peresklad/static/foto/malye/drel.webp 640w, /peresklad/static/foto/drel.webp 1200w" sizes="(max-width:1020px) 46vw, 23vw" alt="Дрель-шуруповёрт" width="600" height="450" loading="eager">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/drel_42e8714160.avif 384w, /peresklad/static/gotovo/foto/640/drel_42e8714160.avif 640w, /peresklad/static/gotovo/foto/1200/drel_42e8714160.avif 1200w" sizes="(max-width:1020px) 46vw, 23vw">
+        <img src="/peresklad/static/foto/drel.webp" srcset="/peresklad/static/foto/malye/drel.webp 640w, /peresklad/static/foto/drel.webp 1200w"
+          sizes="(max-width:1020px) 46vw, 23vw" alt="Дрель-шуруповёрт" width="600" height="450" loading="eager" decoding="async">
+      </picture>
       <span class="sostoyanie s_probegom"><i></i>Б/у</span>
     </div>
     <div class="svedeniya"><span class="razdel">Инструменты</span>
@@ -226,7 +245,6 @@
       <p class="tsennik">6 900 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/drel/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/#tovar-drel">
@@ -240,7 +258,12 @@
 </article><article class="kartochka" id="tovar-kurtka">
   <a class="tovar-ssylka" href="/peresklad/tovar/kurtka/">
     <div class="snimok">
-      <img src="/peresklad/static/foto/kurtka.webp" srcset="/peresklad/static/foto/malye/kurtka.webp 640w, /peresklad/static/foto/kurtka.webp 1200w" sizes="(max-width:1020px) 46vw, 23vw" alt="Куртка рабочая из канваса" width="600" height="450" loading="eager">
+      <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/384/kurtka_0411ffbe27.avif 384w, /peresklad/static/gotovo/foto/640/kurtka_0411ffbe27.avif 640w, /peresklad/static/gotovo/foto/1200/kurtka_0411ffbe27.avif 1200w" sizes="(max-width:1020px) 46vw, 23vw">
+        <img src="/peresklad/static/foto/kurtka.webp" srcset="/peresklad/static/foto/malye/kurtka.webp 640w, /peresklad/static/foto/kurtka.webp 1200w"
+          sizes="(max-width:1020px) 46vw, 23vw" alt="Куртка рабочая из канваса" width="600" height="450" loading="eager" decoding="async">
+      </picture>
       <span class="sostoyanie novoe"><i></i>Новое</span>
     </div>
     <div class="svedeniya"><span class="razdel">Одежда</span>
@@ -249,7 +272,6 @@
       <p class="tsennik">3 200 ₽</p>
     </div>
   </a>
-
 <form class="izbr-forma" method="post" action="/peresklad/izbrannoe/kurtka/" data-izbr>
   <input type="hidden" name="zashchita" value="">
   <input type="hidden" name="obratno" value="/#tovar-kurtka">
@@ -268,39 +290,28 @@
       </a>
     </div>
   </section>
-  
-<section class="novosti-sklada" tabindex="0" aria-label="Новости склада" style="--vremya-stroki: 36s">
-  
+<section class="novosti-sklada" tabindex="0" aria-label="Новости склада" data-skorost="8">
   <ul class="polosa-novostei" role="list">
-    
     <li>Новое на складе<span aria-hidden="true">·</span></li>
-    
     <li>Куртки из канваса<span aria-hidden="true">·</span></li>
-    
     <li>Распродажа остатков<span aria-hidden="true">·</span></li>
-    
     <li>Инструменты для мастерской<span aria-hidden="true">·</span></li>
-    
   </ul>
-  
   <ul class="polosa-novostei" role="list" aria-hidden="true" inert>
-    
     <li>Новое на складе<span aria-hidden="true">·</span></li>
-    
     <li>Куртки из канваса<span aria-hidden="true">·</span></li>
-    
     <li>Распродажа остатков<span aria-hidden="true">·</span></li>
-    
     <li>Инструменты для мастерской<span aria-hidden="true">·</span></li>
-    
   </ul>
-  
 </section>
-  
 <section class="istoriya" aria-labelledby="zagolovok-istorii">
   <div class="foto-istorii">
-    
-    <img src="/peresklad/static/foto/sklad_so_stellazhami.webp" srcset="/peresklad/static/foto/malye/sklad_so_stellazhami.webp 640w, /peresklad/static/foto/sklad_so_stellazhami.webp 1120w" sizes="(max-width:640px) 94vw, (min-width:1536px) 704px, 46vw" loading="lazy" alt="Светлый склад с широким проходом между синими стеллажами с коробками, оборудованием и пиломатериалами">
+    <picture>
+  <source type="image/avif"
+      srcset="/peresklad/static/gotovo/foto/800/sklad_so_stellazhami_0467b890ce.avif 800w, /peresklad/static/gotovo/foto/1120/sklad_so_stellazhami_0467b890ce.avif 1120w" sizes="(max-width:640px) 94vw, (min-width:1536px) 704px, 46vw">
+      <img src="/peresklad/static/foto/sklad_so_stellazhami.webp" srcset="/peresklad/static/foto/malye/sklad_so_stellazhami.webp 640w, /peresklad/static/foto/sklad_so_stellazhami.webp 1120w"
+        sizes="(max-width:640px) 94vw, (min-width:1536px) 704px, 46vw" loading="lazy" decoding="async" fetchpriority="low" alt="Светлый склад с широким проходом между синими стеллажами с коробками, оборудованием и пиломатериалами">
+    </picture>
   </div>
   <div class="tekst-istorii">
     <h2 id="zagolovok-istorii">Почему «Пересклад»?</h2>
@@ -322,5 +333,4 @@
   <path d="M12 20V4m-6 6 6-6 6 6"/>
 </svg></a></div></footer>
   <div role="status" aria-live="polite" class="uvedomlenie" id="status" data-oshibka="Не удалось сохранить изменение. Попробуй ещё раз."></div>
-  
 </body></html>
